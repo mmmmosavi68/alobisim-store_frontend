@@ -1,0 +1,1174 @@
+{
+  "products": [
+    {
+      "slug": "motorola-dp1400-dmr",
+      "sku": "AL-MOT-DP1400",
+      "brandSlug": "motorola",
+      "brandName": "Motorola",
+      "categorySlug": "dmr",
+      "nameFa": "بی‌سیم حرفه‌ای دیجیتال موتورولا DP1400",
+      "nameEn": "Motorola DP1400 Digital DMR Radio",
+      "nameAr": "جهاز موتورولا DP1400 الرقمي DMR",
+      "shortFa": "رادیوی دیجیتال/آنالوگ دوحالته موتورولا با صدای شفاف و بدنه مقاوم IP54",
+      "shortEn": "Dual-mode digital/analog Motorola transceiver with crystal DMR voice & IP54 chassis",
+      "shortAr": "جهاز إرسال واستقبال رقمي/تناظري مزدوج من موتورولا بصوت نقي وهيكل IP54",
+      "descFa": "بی‌سیم موتورولا DP1400 یکی از قابل‌اعتمادترین تجهیزات ارتباطی رده صنعتی است که به‌طور هم‌زمان از هر دو حالت آنالوگ و دیجیتال DMR پشتیبانی می‌کند. سیستم حذف نویز فعال، رمزنگاری ارتباط و شاسی مقاوم در برابر گردوغبار و پاشش آب، این مدل را به انتخاب اصلی تیم‌های حفاظت، کارخانه‌ها و پروژه‌های مهندسی تبدیل کرده است.",
+      "descEn": "The Motorola DP1400 is an enterprise-grade transceiver supporting seamless migration from analog FM to DMR digital. Built with active noise cancellation, IP54 sealing, and programmable channel capacity for industrial sites and security teams.",
+      "descAr": "يعد موتورولا DP1400 من أكثر أجهزة الاتصال موثوقية في الفئة الصناعية، حيث يدعم الوضعين التناظري والرقمي DMR مع عزل فعال للضوضاء وحماية IP54.",
+      "price": 16200000,
+      "originalPrice": 17500000,
+      "discountPercent": 7,
+      "stock": 9,
+      "rating": 4.9,
+      "reviewCount": 42,
+      "isFeatured": true,
+      "isNewArrival": false,
+      "isBestSeller": true,
+      "licenseFree": false,
+      "imagePrimary": "/images/products/handheld-dmr.png",
+      "imageSecondary": "/images/products/accessories-kit.png",
+      "freqBand": "UHF 403–470 MHz",
+      "powerOutput": "4W / 5W",
+      "channels": 16,
+      "rangeKm": "3–10 km",
+      "batteryMah": 2250,
+      "ipRating": "IP54",
+      "modulation": "DMR Digital / Analog FM",
+      "specsJson": [
+        {
+          "labelFa": "باند فرکانسی",
+          "labelEn": "Frequency Band",
+          "labelAr": "نطاق التردد",
+          "valueFa": "UHF 403–470 MHz",
+          "valueEn": "UHF 403–470 MHz",
+          "valueAr": "UHF 403–470 MHz"
+        },
+        {
+          "labelFa": "فناوری مدولاسیون",
+          "labelEn": "Modulation",
+          "labelAr": "التضمين",
+          "valueFa": "دیجیتال DMR / آنالوگ",
+          "valueEn": "DMR Digital / Analog",
+          "valueAr": "رقمي DMR / تناظري"
+        },
+        {
+          "labelFa": "تعداد کانال",
+          "labelEn": "Channels",
+          "labelAr": "عدد القنوات",
+          "valueFa": "۱۶ کانال قابل برنامه‌ریزی",
+          "valueEn": "16 Programmable",
+          "valueAr": "16 قناة قابلة للبرمجة"
+        },
+        {
+          "labelFa": "توان خروجی",
+          "labelEn": "RF Power",
+          "labelAr": "قدرة الإرسال",
+          "valueFa": "۴ تا ۵ وات",
+          "valueEn": "4W – 5W",
+          "valueAr": "4 – 5 واط"
+        },
+        {
+          "labelFa": "ظرفیت باتری",
+          "labelEn": "Battery",
+          "labelAr": "البطارية",
+          "valueFa": "۲۲۵۰ میلی‌آمپر لیتیوم-یون",
+          "valueEn": "2250 mAh Li-Ion",
+          "valueAr": "2250 مللي أمبير ليثيوم"
+        },
+        {
+          "labelFa": "استاندارد حفاظتی",
+          "labelEn": "Protection",
+          "labelAr": "الحماية",
+          "valueFa": "IP54 (مقاوم در برابر پاشش آب و غبار)",
+          "valueEn": "IP54 Dust & Splash",
+          "valueAr": "IP54 ضد الغبار ورذاذ الماء"
+        }
+      ],
+      "variantsJson": [
+        {
+          "id": "single",
+          "labelFa": "تک دستگاه + شارژر رومیزی",
+          "labelEn": "Single Unit + Dock",
+          "labelAr": "جهاز واحد + شاحن مكتبي",
+          "priceDelta": 0
+        },
+        {
+          "id": "kit-ear",
+          "labelFa": "تک دستگاه + هندزفری بادیگاردی",
+          "labelEn": "Unit + Covert Earpiece",
+          "labelAr": "جهاز + سماعة سرية",
+          "priceDelta": 480000
+        },
+        {
+          "id": "pair",
+          "labelFa": "پک جفتی (۲ عدد برنامه‌ریزی‌شده)",
+          "labelEn": "Matched Pair (2 Units)",
+          "labelAr": "طقم مزدوج (جهازين مبرمجين)",
+          "priceDelta": 15800000
+        }
+      ]
+    },
+    {
+      "slug": "hytera-pd405-dmr",
+      "sku": "AL-HYT-PD405",
+      "brandSlug": "hytera",
+      "brandName": "Hytera",
+      "categorySlug": "dmr",
+      "nameFa": "بی‌سیم دیجیتال هایترا PD405",
+      "nameEn": "Hytera PD405 Digital DMR Transceiver",
+      "nameAr": "جهاز هايترا PD405 الرقمي DMR",
+      "shortFa": "فناوری TDMA با دو اسلات هم‌زمان، رمزنگاری دیجیتال و شارژدهی ۲۲ ساعته",
+      "shortEn": "TDMA 2-slot DMR digital handheld with voice encryption and 22h battery endurance",
+      "shortAr": "جهاز رقمي بتقنية TDMA مع تشفير الصوت وعمر بطارية يصل إلى 22 ساعة",
+      "descFa": "هایترا PD405 با بهره‌گیری از فناوری TDMA دیجیتال، ظرفیت کانال‌های ارتباطی را دو برابر کرده و کیفیت صدای استثنایی را در محیط‌های صنعتی پرسر‌وصدا حفظ می‌کند. پشتیبانی از حالت دوگانه دیجیتال/آنالوگ امکان ارتقای تدریجی ناوگان را بدون توقف عملیات فراهم می‌آورد.",
+      "descEn": "Hytera PD405 utilizes DMR TDMA dual-slot technology to double spectral efficiency while delivering ultra-clear digital audio. Supports mixed digital/analog channels for effortless fleet upgrades.",
+      "descAr": "يستخدم هايترا PD405 تقنية TDMA لمضاعفة كفاءة القنوات وتوفير صوت رقمي نقي في البيئات الصناعية الصاخبة.",
+      "price": 14500000,
+      "originalPrice": 16900000,
+      "discountPercent": 14,
+      "stock": 7,
+      "rating": 4.8,
+      "reviewCount": 29,
+      "isFeatured": true,
+      "isNewArrival": false,
+      "isBestSeller": true,
+      "licenseFree": false,
+      "imagePrimary": "/images/products/handheld-dmr.png",
+      "imageSecondary": "/images/products/compact-888s.png",
+      "freqBand": "UHF 400–470 MHz",
+      "powerOutput": "4W",
+      "channels": 256,
+      "rangeKm": "4–10 km",
+      "batteryMah": 2000,
+      "ipRating": "IP55",
+      "modulation": "DMR Digital",
+      "specsJson": [
+        {
+          "labelFa": "باند فرکانسی",
+          "labelEn": "Frequency Band",
+          "labelAr": "نطاق التردد",
+          "valueFa": "UHF 400–470 MHz",
+          "valueEn": "UHF 400–470 MHz",
+          "valueAr": "UHF 400–470 MHz"
+        },
+        {
+          "labelFa": "تعداد کانال",
+          "labelEn": "Channels",
+          "labelAr": "القنوات",
+          "valueFa": "۲۵۶ کانال در ۱۶ زون",
+          "valueEn": "256 Channels / 16 Zones",
+          "valueAr": "256 قناة في 16 منطقة"
+        },
+        {
+          "labelFa": "مدولاسیون",
+          "labelEn": "Modulation",
+          "labelAr": "التضمين",
+          "valueFa": "دیجیتال DMR TDMA",
+          "valueEn": "DMR TDMA Digital",
+          "valueAr": "رقمي DMR TDMA"
+        },
+        {
+          "labelFa": "شارژدهی دیجیتال",
+          "labelEn": "Digital Battery Life",
+          "labelAr": "عمر البطارية",
+          "valueFa": "تا ۲۲ ساعت مداوم",
+          "valueEn": "Up to 22 Hours",
+          "valueAr": "حتى 22 ساعة"
+        },
+        {
+          "labelFa": "استاندارد بدنه",
+          "labelEn": "Ruggedness",
+          "labelAr": "المتانة",
+          "valueFa": "IP55 + MIL-STD-810",
+          "valueEn": "IP55 + MIL-STD-810",
+          "valueAr": "IP55 + MIL-STD-810"
+        }
+      ],
+      "variantsJson": [
+        {
+          "id": "single",
+          "labelFa": "تک دستگاه + متعلقات اورجینال",
+          "labelEn": "Single Unit + Charger",
+          "labelAr": "جهاز واحد + شاحن أصلي",
+          "priceDelta": 0
+        },
+        {
+          "id": "kit-prog",
+          "labelFa": "پکیج سازمانی + کابل پروگرام",
+          "labelEn": "Fleet Kit + Prog Cable",
+          "labelAr": "باقة مؤسسية + كابل برمجة",
+          "priceDelta": 950000
+        }
+      ]
+    },
+    {
+      "slug": "motorola-t82-extreme",
+      "sku": "AL-MOT-T82X",
+      "brandSlug": "motorola",
+      "brandName": "Motorola",
+      "categorySlug": "outdoor",
+      "nameFa": "بی‌سیم ضدآب موتورولا T82 اکستریم (جفتی)",
+      "nameEn": "Motorola Talkabout T82 Extreme (Twin Pack)",
+      "nameAr": "موتورولا T82 إكستريم المقاوم للماء (طقم مزدوج)",
+      "shortFa": "پکیج جفتی مقاوم IPx4 با صفحه نمایش مخفی LED، چراغ‌قوه اضطراری و کیف حمل",
+      "shortEn": "Rugged twin pack with hidden LED display, emergency torch, iVOX hands-free & carry case",
+      "shortAr": "طقم مزدوج متين بشاشة LED مخفية ومصباح طوارئ وحقيبة حمل",
+      "descFa": "موتورولا T82 Extreme همراهی ایده‌آل برای کوهنوردی، کمپینگ، اسکی و سفرهای آفرود است. نمایشگر مخفی فقط هنگام نیاز روشن می‌شود تا مصرف باتری به حداقل برسد، و بدنه مقاوم در برابر پاشش آب با دکمه جفت‌سازی آسان (Easy Pairing) ارتباط فوری در طبیعت را تضمین می‌کند.",
+      "descEn": "Built for extreme outdoor trails, Motorola T82 Extreme features a hidden dot-matrix display that wakes on touch, Easy Pairing sync button, built-in LED flashlight, and IPx4 weatherproof protection.",
+      "descAr": "مصمم للرحلات الجبلية والاستكشاف، يتميز بشاشة LED مخفية وتقنية الاقتران السريع ومصباح طوارئ مدمج وحماية IPx4.",
+      "price": 6900000,
+      "originalPrice": 7800000,
+      "discountPercent": 12,
+      "stock": 14,
+      "rating": 4.9,
+      "reviewCount": 64,
+      "isFeatured": true,
+      "isNewArrival": true,
+      "isBestSeller": true,
+      "licenseFree": true,
+      "imagePrimary": "/images/products/waterproof-t82.png",
+      "imageSecondary": "/images/products/family-g9pro.png",
+      "freqBand": "PMR446 (446 MHz)",
+      "powerOutput": "0.5W",
+      "channels": 16,
+      "rangeKm": "Up to 10 km",
+      "batteryMah": 1300,
+      "ipRating": "IPx4",
+      "modulation": "PMR446 License-Free",
+      "specsJson": [
+        {
+          "labelFa": "باند فرکانسی",
+          "labelEn": "Frequency Band",
+          "labelAr": "التردد",
+          "valueFa": "PMR446 مجاز بدون مجوز",
+          "valueEn": "PMR446 License-Free",
+          "valueAr": "PMR446 بدون ترخيص"
+        },
+        {
+          "labelFa": "کانال و کد امنیتی",
+          "labelEn": "Channels & Codes",
+          "labelAr": "القنوات والرموز",
+          "valueFa": "۱۶ کانال + ۱۲۱ کد حریم خصوصی",
+          "valueEn": "16 Channels + 121 Privacy Codes",
+          "valueAr": "16 قناة + 121 رمز خصوصية"
+        },
+        {
+          "labelFa": "حداکثر برد خط دید",
+          "labelEn": "Max Range",
+          "labelAr": "أقصى مدى",
+          "valueFa": "تا ۱۰ کیلومتر در فضای باز",
+          "valueEn": "Up to 10 km Open Terrain",
+          "valueAr": "حتى 10 كم في الفضاء المفتوح"
+        },
+        {
+          "labelFa": "امکانات ویژه",
+          "labelEn": "Highlights",
+          "labelAr": "المزايا",
+          "valueFa": "نمایشگر مخفی، چراغ‌قوه، iVOX، ویبره",
+          "valueEn": "Hidden Display, Torch, iVOX, Vibrate",
+          "valueAr": "شاشة مخفية، مصباح، iVOX، اهتزاز"
+        }
+      ],
+      "variantsJson": [
+        {
+          "id": "twin",
+          "labelFa": "پکیج جفتی کامل (۲ عدد + کیف + هندزفری)",
+          "labelEn": "Twin Pack (2 Radios + Case)",
+          "labelAr": "طقم مزدوج كامل (جهازين + حقيبة)",
+          "priceDelta": 0
+        },
+        {
+          "id": "quad",
+          "labelFa": "پکیج ۴ عددی گروه کوهنوردی",
+          "labelEn": "Quad Expedition Pack (4 Units)",
+          "labelAr": "باقة 4 أجهزة لفرق التسلق",
+          "priceDelta": 6500000
+        }
+      ]
+    },
+    {
+      "slug": "kenwood-tk7302-mobile",
+      "sku": "AL-KEN-TK7302",
+      "brandSlug": "kenwood",
+      "brandName": "Kenwood",
+      "categorySlug": "vehicle",
+      "nameFa": "بی‌سیم خودرویی کنوود TK-7302",
+      "nameEn": "Kenwood TK-7302 VHF Mobile Transceiver",
+      "nameAr": "جهاز كينوود TK-7302 للمركبات VHF",
+      "shortFa": "فرستنده ثابت خودرویی ۵۰ وات واقعی با شاسی آلومینیومی و میکروفون DTMF",
+      "shortEn": "High-power 50W vehicle transceiver with die-cast heatsink and backlit LCD",
+      "shortAr": "جهاز ثابت للمركبات بقدرة 50 واط مع هيكل ألمنيوم وميكروفون DTMF",
+      "descFa": "بی‌سیم خودرویی کنوود TK-7302 برای ناوگان‌های ترابری، آمبولانس‌ها، ماشین‌های آفرود و پروژه‌های جاده‌ای طراحی شده است. توان خروجی ۵۰ وات، بلندگوی قدرتمند ۴ واتی و استاندارد نظامی MIL-STD 810 پایداری ارتباط را در سخت‌ترین مسیرها تضمین می‌کند.",
+      "descEn": "Engineered for commercial fleets, 4x4 convoys, and highway patrols, the Kenwood TK-7302 delivers 50W VHF output, front-firing 4W audio clarity, and 16 programmable channels.",
+      "descAr": "مصمم للأساطيل التجارية وسيارات الدفع الرباعي، يوفر كينوود TK-7302 قدرة 50 واط وصوتاً بقوة 4 واط بوضوح عالٍ.",
+      "price": 18900000,
+      "originalPrice": 21000000,
+      "discountPercent": 10,
+      "stock": 5,
+      "rating": 4.9,
+      "reviewCount": 19,
+      "isFeatured": true,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "licenseFree": false,
+      "imagePrimary": "/images/products/mobile-tk7302.png",
+      "imageSecondary": "/images/products/accessories-kit.png",
+      "freqBand": "VHF 136–174 MHz",
+      "powerOutput": "25W / 50W",
+      "channels": 16,
+      "rangeKm": "15–40 km",
+      "batteryMah": 12000,
+      "ipRating": "IP54 / MIL-810",
+      "modulation": "Analog FM",
+      "specsJson": [
+        {
+          "labelFa": "باند فرکانسی",
+          "labelEn": "Frequency Band",
+          "labelAr": "التردد",
+          "valueFa": "VHF 136–174 MHz",
+          "valueEn": "VHF 136–174 MHz",
+          "valueAr": "VHF 136–174 MHz"
+        },
+        {
+          "labelFa": "توان خروجی",
+          "labelEn": "Output Power",
+          "labelAr": "القدرة",
+          "valueFa": "۲۵ تا ۵۰ وات خودرویی",
+          "valueEn": "25W – 50W Mobile",
+          "valueAr": "25 – 50 واط للمركبات"
+        },
+        {
+          "labelFa": "توان بلندگو",
+          "labelEn": "Audio Output",
+          "labelAr": "قوة السماعة",
+          "valueFa": "۴ وات شفاف جلوپنجره‌ای",
+          "valueEn": "4W Front Speaker",
+          "valueAr": "4 واط أمامية"
+        },
+        {
+          "labelFa": "تغذیه",
+          "labelEn": "Power Supply",
+          "labelAr": "التغذية",
+          "valueFa": "۱۳.۶ ولت مستقیم باتری خودرو",
+          "valueEn": "13.6V DC Vehicle",
+          "valueAr": "13.6 فولت تيار مستمر"
+        }
+      ],
+      "variantsJson": [
+        {
+          "id": "base",
+          "labelFa": "دستگاه اصلی + میکروفون + براکت",
+          "labelEn": "Transceiver + Mic + Bracket",
+          "labelAr": "الجهاز + الميكروفون + القاعدة",
+          "priceDelta": 0
+        },
+        {
+          "id": "full-ant",
+          "labelFa": "پکیج نصب کامل (با آنتن مگنتی سقف)",
+          "labelEn": "Full Vehicle Kit (+ Mag Antenna)",
+          "labelAr": "طقم تركيب كامل (+ هوائي مغناطيسي)",
+          "priceDelta": 1850000
+        }
+      ]
+    },
+    {
+      "slug": "icom-ic-m37-marine",
+      "sku": "AL-ICM-M37",
+      "brandSlug": "icom",
+      "brandName": "ICOM",
+      "categorySlug": "marine",
+      "nameFa": "بی‌سیم دریایی شناور آیکام IC-M37",
+      "nameEn": "ICOM IC-M37 Floating Marine VHF Radio",
+      "nameAr": "جهاز آيكوم IC-M37 البحري العائم VHF",
+      "shortFa": "شناور روی آب با فلاش هشدار خودکار، تخلیه آب AquaQuake و کانال ۱۶ فوری",
+      "shortEn": "Floats & flashes on water contact with 6W Marine VHF, AquaQuake drain & Channel 16",
+      "shortAr": "يطفو على الماء مع وميض تنبيه وتقنية تصريف المياه AquaQuake وقناة 16 الفورية",
+      "descFa": "آیکام IC-M37 یکی از ایمن‌ترین بی‌سیم‌های دریایی جهان است. در صورت افتادن در آب روی سطح شناور می‌ماند و چراغ قرمز چشمک‌زن آن روشن می‌شود. فناوری اختصاصی AquaQuake آب داخل بلندگو را با لرزش صوتی تخلیه می‌کند و دسترسی تک‌کلیدی به کانال ۱۶ اضطراری دریانوردی فراهم است.",
+      "descEn": "Designed for maritime captains and coastal rescue, the ICOM IC-M37 floats on water while flashing a high-visibility distress LED, clears water from its speaker via AquaQuake, and delivers 6W Marine VHF output.",
+      "descAr": "مصمم للقباطنة والإنقاذ البحري، يطفو آيكوم IC-M37 على الماء مع وميض LED للتنبيه وتقنية AquaQuake لتنظيف السماعة.",
+      "price": 11800000,
+      "originalPrice": null,
+      "discountPercent": null,
+      "stock": 6,
+      "rating": 5,
+      "reviewCount": 17,
+      "isFeatured": false,
+      "isNewArrival": true,
+      "isBestSeller": false,
+      "licenseFree": false,
+      "imagePrimary": "/images/products/marine-icm37.png",
+      "imageSecondary": "/images/products/waterproof-t82.png",
+      "freqBand": "Marine VHF 156–163 MHz",
+      "powerOutput": "6W / 1W",
+      "channels": 88,
+      "rangeKm": "10–18 km Sea",
+      "batteryMah": 2350,
+      "ipRating": "IP57 Floating",
+      "modulation": "Marine VHF FM",
+      "specsJson": [
+        {
+          "labelFa": "باند دریایی",
+          "labelEn": "Marine Band",
+          "labelAr": "النطاق البحري",
+          "valueFa": "TX: 156.025–157.425 MHz",
+          "valueEn": "TX: 156.025–157.425 MHz",
+          "valueAr": "TX: 156.025–157.425 MHz"
+        },
+        {
+          "labelFa": "مقاومت آب",
+          "labelEn": "Waterproof",
+          "labelAr": "مقاومة الماء",
+          "valueFa": "IP57 شناور تا ۱ متر به مدت ۳۰ دقیقه",
+          "valueEn": "IP57 Floating (1m / 30min)",
+          "valueAr": "IP57 عائم حتى 1 متر لمدة 30 دقيقة"
+        },
+        {
+          "labelFa": "فناوری صوتی",
+          "labelEn": "Audio Tech",
+          "labelAr": "تقنية الصوت",
+          "valueFa": "AquaQuake + توان ۷۰۰ میلی‌وات",
+          "valueEn": "AquaQuake + 700mW Audio",
+          "valueAr": "AquaQuake + صوت 700 ميلي واط"
+        },
+        {
+          "labelFa": "کلید اضطراری",
+          "labelEn": "Emergency",
+          "labelAr": "الطوارئ",
+          "valueFa": "دسترسی مستقیم کانال ۱۶ و ۹",
+          "valueEn": "Instant Ch 16 / Ch 9 Key",
+          "valueAr": "زر مباشر للقناة 16 و 9"
+        }
+      ],
+      "variantsJson": [
+        {
+          "id": "std",
+          "labelFa": "پکیج استاندارد دریایی آیکام",
+          "labelEn": "Standard ICOM Marine Kit",
+          "labelAr": "طقم آيكوم البحري القياسي",
+          "priceDelta": 0
+        }
+      ]
+    },
+    {
+      "slug": "baofeng-uv-5r",
+      "sku": "AL-BAO-UV5R",
+      "brandSlug": "baofeng",
+      "brandName": "Baofeng",
+      "categorySlug": "handheld",
+      "nameFa": "بی‌سیم دستی دو باند بائوفنگ UV-5R",
+      "nameEn": "Baofeng UV-5R Dual-Band Transceiver",
+      "nameAr": "جهاز باوفنغ UV-5R ثنائي النطاق",
+      "shortFa": "محبوب‌ترین واکی‌تاکی دو باند VHF/UHF جهان با ۱۲۸ کانال و نمایشگر دوخطه",
+      "shortEn": "World-favorite VHF/UHF dual-band handheld with 128 channels & dual standby LCD",
+      "shortAr": "أشهر جهاز يدوي ثنائي النطاق VHF/UHF في العالم بـ 128 قناة وشاشة مزدوجة",
+      "descFa": "بائوفنگ UV-5R با پشتیبانی هم‌زمان از دو باند VHF (۱۳۶ تا ۱۷۴ مگاهرتز) و UHF (۴۰۰ تا ۵۲۰ مگاهرتز)، ۱۲۸ کانال حافظه، رادیو FM و چراغ‌قوه LED، استانداردترین گزینه برای طبیعت‌گردی، کارگاه‌ها و آزمایش‌های مخابراتی است.",
+      "descEn": "The iconic Baofeng UV-5R offers simultaneous dual-band VHF/UHF monitoring, 128 programmable memory channels, 5W/1W selectable RF power, and full CTCSS/DCS support.",
+      "descAr": "يوفر باوفنغ UV-5R مراقبة ثنائية النطاق VHF/UHF و128 قناة ذاكرة قابلة للبرمجة وقدرة إرسال 5 واط.",
+      "price": 2450000,
+      "originalPrice": 2900000,
+      "discountPercent": 16,
+      "stock": 34,
+      "rating": 4.7,
+      "reviewCount": 158,
+      "isFeatured": false,
+      "isNewArrival": false,
+      "isBestSeller": true,
+      "licenseFree": false,
+      "imagePrimary": "/images/products/dualband-uv.png",
+      "imageSecondary": "/images/products/accessories-kit.png",
+      "freqBand": "VHF 136–174 / UHF 400–520 MHz",
+      "powerOutput": "5W / 1W",
+      "channels": 128,
+      "rangeKm": "2–6 km",
+      "batteryMah": 1800,
+      "ipRating": "IP52",
+      "modulation": "Analog FM",
+      "specsJson": [
+        {
+          "labelFa": "باند فرکانسی",
+          "labelEn": "Frequency Band",
+          "labelAr": "التردد",
+          "valueFa": "دو باند VHF + UHF",
+          "valueEn": "Dual Band VHF + UHF",
+          "valueAr": "ثنائي النطاق VHF + UHF"
+        },
+        {
+          "labelFa": "توان خروجی",
+          "labelEn": "RF Output",
+          "labelAr": "قدرة الإرسال",
+          "valueFa": "۵ وات واقعی / ۱ وات کم‌مصرف",
+          "valueEn": "5W High / 1W Low",
+          "valueAr": "5 واط عالي / 1 واط منخفض"
+        },
+        {
+          "labelFa": "ظرفیت کانال",
+          "labelEn": "Memory",
+          "labelAr": "الذاكرة",
+          "valueFa": "۱۲۸ کانال قابل تنظیم",
+          "valueEn": "128 Channels",
+          "valueAr": "128 قناة"
+        },
+        {
+          "labelFa": "باتری",
+          "labelEn": "Battery",
+          "labelAr": "البطارية",
+          "valueFa": "۱۸۰۰ میلی‌آمپر ۷.۴ ولت",
+          "valueEn": "1800 mAh 7.4V Li-Ion",
+          "valueAr": "1800 مللي أمبير 7.4 فولت"
+        }
+      ],
+      "variantsJson": [
+        {
+          "id": "std",
+          "labelFa": "تک دستگاه + شارژر رومیزی",
+          "labelEn": "Single Radio + Charger",
+          "labelAr": "جهاز واحد + شاحن",
+          "priceDelta": 0
+        },
+        {
+          "id": "bat-3800",
+          "labelFa": "با باتری ارتقایافته ۳۸۰۰ میلی‌آمپر",
+          "labelEn": "With 3800mAh Extended Battery",
+          "labelAr": "مع بطارية إضافية 3800mAh",
+          "priceDelta": 490000
+        },
+        {
+          "id": "pair",
+          "labelFa": "پک جفتی (۲ عدد کامل)",
+          "labelEn": "Twin Pack (2 Units)",
+          "labelAr": "طقم مزدوج (جهازين)",
+          "priceDelta": 2400000
+        }
+      ]
+    },
+    {
+      "slug": "baofeng-uv-9r-pro",
+      "sku": "AL-BAO-UV9RP",
+      "brandSlug": "baofeng",
+      "brandName": "Baofeng",
+      "categorySlug": "outdoor",
+      "nameFa": "بی‌سیم ضدآب کوهنوردی بائوفنگ UV-9R Pro",
+      "nameEn": "Baofeng UV-9R Pro IP67 Waterproof Radio",
+      "nameAr": "جهاز باوفنغ UV-9R Pro المقاوم للماء IP67",
+      "shortFa": "ضدآب کامل IP67، توان ۸ وات، سیستم ضدنویز DSP و باتری حجیم برای صعودهای سنگین",
+      "shortEn": "Full IP67 submersible chassis, 8W output, DSP noise reduction & heavy-duty battery",
+      "shortAr": "هيكل مقاوم للماء بالكامل IP67 بقدرة 8 واط ونظام عزل الضوضاء DSP",
+      "descFa": "بائوفنگ UV-9R Pro محبوب‌ترین مدل بین تیم‌های امداد و نجات، آتش‌نشانی و کوهنوردان حرفه‌ای است. این دستگاه با استاندارد IP67 کاملاً در برابر باران شدید، برف و گردوغبار عایق بوده و تا ۱۲ کیلومتر در شرایط باز خط دید برد دارد.",
+      "descEn": "Engineered for alpine rescue, rugged trails, and wet industrial environments, the UV-9R Pro combines an IP67 sealed housing with high-gain dual-band transmission and DSP voice clarity.",
+      "descAr": "مصمم لفرق الإنقاذ والتسلق، يجمع UV-9R Pro بين الحماية الكاملة IP67 وقوة الإرسال 8 واط وتقنية DSP.",
+      "price": 4150000,
+      "originalPrice": 4650000,
+      "discountPercent": 11,
+      "stock": 16,
+      "rating": 4.8,
+      "reviewCount": 48,
+      "isFeatured": false,
+      "isNewArrival": true,
+      "isBestSeller": true,
+      "licenseFree": false,
+      "imagePrimary": "/images/products/waterproof-t82.png",
+      "imageSecondary": "/images/products/dualband-uv.png",
+      "freqBand": "VHF 136–174 / UHF 400–520 MHz",
+      "powerOutput": "8W",
+      "channels": 128,
+      "rangeKm": "8–12 km",
+      "batteryMah": 5000,
+      "ipRating": "IP67",
+      "modulation": "Analog FM + DSP",
+      "specsJson": [
+        {
+          "labelFa": "استاندارد ضدآب",
+          "labelEn": "Waterproof Rating",
+          "labelAr": "مقاومة الماء",
+          "valueFa": "IP67 واقعی (ضدآب و ضدغبار)",
+          "valueEn": "IP67 Submersible",
+          "valueAr": "IP67 مقاوم للماء والغبار"
+        },
+        {
+          "labelFa": "توان ارسال",
+          "labelEn": "TX Power",
+          "labelAr": "قدرة الإرسال",
+          "valueFa": "۸ وات (سه سطح قابل تنظیم)",
+          "valueEn": "8W Tri-Power",
+          "valueAr": "8 واط"
+        },
+        {
+          "labelFa": "برد عملیاتی",
+          "labelEn": "Field Range",
+          "labelAr": "المدى الميداني",
+          "valueFa": "۸ تا ۱۲ کیلومتر فضای باز",
+          "valueEn": "8–12 km Open Ridge",
+          "valueAr": "8 إلى 12 كم"
+        },
+        {
+          "labelFa": "حذف نویز",
+          "labelEn": "Noise Filter",
+          "labelAr": "عزل الضوضاء",
+          "valueFa": "سیستم ضدنویز DSP + VOX",
+          "valueEn": "DSP Noise Filter + VOX",
+          "valueAr": "عزل ضوضاء DSP + VOX"
+        }
+      ],
+      "variantsJson": [
+        {
+          "id": "std",
+          "labelFa": "تک دستگاه پک کامل اورجینال",
+          "labelEn": "Single IP67 Kit",
+          "labelAr": "جهاز واحد متكامل",
+          "priceDelta": 0
+        },
+        {
+          "id": "ant-nagoya",
+          "labelFa": "به همراه آنتن بلند تقویتی NA-771",
+          "labelEn": "With High-Gain Whip Antenna",
+          "labelAr": "مع هوائي تقوية طويل NA-771",
+          "priceDelta": 350000
+        }
+      ]
+    },
+    {
+      "slug": "yaesu-ft-65-dualband",
+      "sku": "AL-YAE-FT65",
+      "brandSlug": "yaesu",
+      "brandName": "YAESU",
+      "categorySlug": "professional",
+      "nameFa": "بی‌سیم دو باند یاسو FT-65R ژاپن",
+      "nameEn": "YAESU FT-65R Rugged Dual-Band Transceiver",
+      "nameAr": "جهاز يايسو FT-65R ثنائي النطاق الياباني",
+      "shortFa": "طراحی نظامی MIL-STD-810، اسپیکر ۱ وات شفاف و کلیدهای قابل برنامه‌ریزی سریع",
+      "shortEn": "MIL-STD-810 rugged body, crisp 1W front speaker & 4 programmable recall keys",
+      "shortAr": "تصميم عسكري MIL-STD-810 وسماعة 1 واط نقية وأزرار برمجة سريعة",
+      "descFa": "یاسو FT-65R یک فرستنده-گیرنده دو باند تجاری-آماتور با استاندارد IP54 و MIL-STD-810 است. حساسیت بالای مدار گیرنده ژاپنی در کنار اسپیکر ۱ واتی قدرتمند، شنود بدون اعوجاج را حتی در باد شدید تضمین می‌کند.",
+      "descEn": "Yaesu's FT-65R merges commercial durability (IP54 & MIL-STD-810) with precision superheterodyne-inspired RF reception and four Quick Recall Keys for instant frequency switching.",
+      "descAr": "يجمع يايسو FT-65R بين المتانة العسكرية IP54/MIL-STD-810 وحساسية الاستقبال اليابانية الدقيقة.",
+      "price": 7400000,
+      "originalPrice": null,
+      "discountPercent": null,
+      "stock": 8,
+      "rating": 4.9,
+      "reviewCount": 22,
+      "isFeatured": false,
+      "isNewArrival": true,
+      "isBestSeller": false,
+      "licenseFree": false,
+      "imagePrimary": "/images/products/dualband-uv.png",
+      "imageSecondary": "/images/products/handheld-dmr.png",
+      "freqBand": "VHF 136–174 / UHF 400–480 MHz",
+      "powerOutput": "5W / 2.5W / 0.5W",
+      "channels": 200,
+      "rangeKm": "4–10 km",
+      "batteryMah": 1950,
+      "ipRating": "IP54 / MIL-810",
+      "modulation": "Analog FM",
+      "specsJson": [
+        {
+          "labelFa": "استاندارد نظامی",
+          "labelEn": "Standard",
+          "labelAr": "المعيار العسكري",
+          "valueFa": "IP54 + MIL-STD-810 C/D/E",
+          "valueEn": "IP54 + MIL-STD-810",
+          "valueAr": "IP54 + MIL-STD-810"
+        },
+        {
+          "labelFa": "ظرفیت حافظه",
+          "labelEn": "Memory Channels",
+          "labelAr": "القنوات",
+          "valueFa": "۲۰۰ کانال + ۴ کلید QRK",
+          "valueEn": "200 Channels + 4 QRK",
+          "valueAr": "200 قناة + 4 أزرار سريعة"
+        },
+        {
+          "labelFa": "بلندگو",
+          "labelEn": "Audio Power",
+          "labelAr": "السماعة",
+          "valueFa": "۱۰۰۰ میلی‌وات (۱ وات شفاف)",
+          "valueEn": "1W Loud Front Audio",
+          "valueAr": "1 واط صوت أمامي قوي"
+        }
+      ],
+      "variantsJson": [
+        {
+          "id": "std",
+          "labelFa": "پکیج اورجینال یاسو",
+          "labelEn": "Original Yaesu Box",
+          "labelAr": "العلبة الأصلية من يايسو",
+          "priceDelta": 0
+        }
+      ]
+    },
+    {
+      "slug": "kenwood-tk-3000-uhf",
+      "sku": "AL-KEN-TK3000",
+      "brandSlug": "kenwood",
+      "brandName": "Kenwood",
+      "categorySlug": "professional",
+      "nameFa": "بی‌سیم دستی کنوود TK-3000 اصلی",
+      "nameEn": "Kenwood TK-3000 Compact UHF Radio",
+      "nameAr": "جهاز كينوود TK-3000 UHF المدمج",
+      "shortFa": "طراحی باریک و سبک تجاری با شاسی استاندارد MIL-STD و ۱۶ کانال پرقدرت",
+      "shortEn": "Ultra-slim commercial UHF handheld with MIL-STD durability and 16 channels",
+      "shortAr": "جهاز تجاري نحيف وخفيف بمعيار MIL-STD و16 قناة عالية الثبات",
+      "descFa": "کنوود TK-3000 به‌دلیل ضخامت کم، وزن سبک ۲۳۰ گرمی و دوام فوق‌العاده، گزینه اول هتل‌ها، برج‌های اداری، مراکز تجاری و تیم‌های تشریفات است.",
+      "descEn": "Slim, lightweight (230g), and built to MIL-STD-810 standards, the Kenwood TK-3000 is tailored for hospitality, corporate security, and event management teams.",
+      "descAr": "نحيف وخفيف الوزن (230 جم) ومصمم وفق معايير MIL-STD-810، الخيار الأول للفنادق والأمن التجاري والفعاليات.",
+      "price": 9600000,
+      "originalPrice": null,
+      "discountPercent": null,
+      "stock": 11,
+      "rating": 4.8,
+      "reviewCount": 31,
+      "isFeatured": false,
+      "isNewArrival": true,
+      "isBestSeller": false,
+      "licenseFree": false,
+      "imagePrimary": "/images/products/compact-888s.png",
+      "imageSecondary": "/images/products/handheld-dmr.png",
+      "freqBand": "UHF 400–470 MHz",
+      "powerOutput": "4W",
+      "channels": 16,
+      "rangeKm": "2–6 km",
+      "batteryMah": 1520,
+      "ipRating": "IP54 / MIL-810",
+      "modulation": "Analog FM",
+      "specsJson": [
+        {
+          "labelFa": "باند فرکانسی",
+          "labelEn": "Frequency",
+          "labelAr": "التردد",
+          "valueFa": "UHF 400–470 MHz",
+          "valueEn": "UHF 400–470 MHz",
+          "valueAr": "UHF 400–470 MHz"
+        },
+        {
+          "labelFa": "وزن با باتری",
+          "labelEn": "Weight",
+          "labelAr": "الوزن",
+          "valueFa": "۲۳۰ گرم فوق‌سبک",
+          "valueEn": "230g Slim Profile",
+          "valueAr": "230 جرام"
+        },
+        {
+          "labelFa": "رمزنگاری",
+          "labelEn": "Privacy",
+          "labelAr": "التشفير",
+          "valueFa": "QT/DQT + Scrambler داخلی",
+          "valueEn": "QT/DQT + Built-in Scrambler",
+          "valueAr": "QT/DQT + مشفر مدمج"
+        }
+      ],
+      "variantsJson": [
+        {
+          "id": "std",
+          "labelFa": "تک دستگاه + پایه شارژ کنوود",
+          "labelEn": "Single Unit + Kenwood Dock",
+          "labelAr": "جهاز + قاعدة شحن كينوود",
+          "priceDelta": 0
+        }
+      ]
+    },
+    {
+      "slug": "midland-g9-pro-twin",
+      "sku": "AL-MID-G9PRO",
+      "brandSlug": "midland",
+      "brandName": "Midland",
+      "categorySlug": "license-free",
+      "nameFa": "بی‌سیم جفتی خانوادگی و سفر میدلند G9 Pro",
+      "nameEn": "Midland G9 Pro PMR446 Twin Pack",
+      "nameAr": "ميدلند G9 Pro العائلي للرحلات (طقم مزدوج)",
+      "shortFa": "آنتن بلند ۱۲ سانتی‌متری، دکمه دوگانه PTT و کاملاً مجاز بدون نیاز به مجوز",
+      "shortEn": "12cm extended whip antenna, Dual-PTT boost & license-free PMR446 operation",
+      "shortAr": "هوائي طويل 12 سم وزر PTT مزدوج ويعمل بدون الحاجة إلى ترخيص",
+      "descFa": "میدلند G9 Pro نسخه ارتقایافته سری محبوب G9 با ۳۲ کانال PMR446، استاندارد ضدآب IPX4، کلید تماس اضطراری قرمز و قابلیت Dual PTT برای سوئیچ آنی بین توان نرمال و تقویتی است.",
+      "descEn": "Midland G9 Pro upgrades outdoor family & convoy communication with 32 PMR446 channels, a 12cm high-efficiency antenna, IPX4 splash protection, and dedicated Emergency Call key.",
+      "descAr": "يأتي ميدلاند G9 Pro بـ 32 قناة PMR446 وهوائي 12 سم عالي الكفاءة وحماية IPX4 وزر طوارئ مخصص.",
+      "price": 5200000,
+      "originalPrice": null,
+      "discountPercent": null,
+      "stock": 15,
+      "rating": 4.8,
+      "reviewCount": 27,
+      "isFeatured": false,
+      "isNewArrival": true,
+      "isBestSeller": false,
+      "licenseFree": true,
+      "imagePrimary": "/images/products/family-g9pro.png",
+      "imageSecondary": "/images/products/waterproof-t82.png",
+      "freqBand": "PMR446 / LPD (License-Free)",
+      "powerOutput": "0.5W",
+      "channels": 32,
+      "rangeKm": "Up to 12 km",
+      "batteryMah": 1800,
+      "ipRating": "IPX4",
+      "modulation": "PMR446",
+      "specsJson": [
+        {
+          "labelFa": "نوع مجوز",
+          "labelEn": "Licensing",
+          "labelAr": "الترخيص",
+          "valueFa": "مجاز بدون نیاز به مجوز",
+          "valueEn": "100% License-Free PMR446",
+          "valueAr": "مرخص بدون إجراءات"
+        },
+        {
+          "labelFa": "طول آنتن",
+          "labelEn": "Antenna",
+          "labelAr": "الهوائي",
+          "valueFa": "۱۲ سانتی‌متر با بهره‌وری بالا",
+          "valueEn": "12 cm High-Efficiency",
+          "valueAr": "12 سم عالي الكفاءة"
+        },
+        {
+          "labelFa": "کانال‌ها",
+          "labelEn": "Channels",
+          "labelAr": "القنوات",
+          "valueFa": "۳۲ کانال PMR446 + ۶۹ کانال LPD",
+          "valueEn": "32 PMR446 + 69 LPD",
+          "valueAr": "32 PMR446 + 69 LPD"
+        }
+      ],
+      "variantsJson": [
+        {
+          "id": "twin",
+          "labelFa": "پکیج جفتی میدلند + شارژر دوتایی",
+          "labelEn": "Twin Pack + Dual Dock",
+          "labelAr": "طقم مزدوج + شاحن ثنائي",
+          "priceDelta": 0
+        }
+      ]
+    },
+    {
+      "slug": "baofeng-bf-888s",
+      "sku": "AL-BAO-888S",
+      "brandSlug": "baofeng",
+      "brandName": "Baofeng",
+      "categorySlug": "handheld",
+      "nameFa": "بی‌سیم اقتصادی بائوفنگ BF-888S",
+      "nameEn": "Baofeng BF-888S Business UHF Handheld",
+      "nameAr": "جهاز باوفنغ BF-888S الاقتصادي للأعمال",
+      "shortFa": "گزینه اقتصادی و پرفروش ۱۶ کاناله برای رستوران‌ها، نگهبانی و کارگاه‌های کوچک",
+      "shortEn": "Best-value 16-channel UHF radio for retail, restaurants, security & warehouses",
+      "shortAr": "الخيار الاقتصادي الأكثر مبيعاً بـ 16 قناة للمطاعم والحراسة والمستودعات",
+      "descFa": "بائوفنگ BF-888S پرفروش‌ترین بی‌سیم اقتصادی بازار با ۱۶ کانال، چراغ‌قوه LED و کدگذاری CTCSS/DCS جهت حذف تداخل محیطی است. کاربری ساده با دکمه چرخان، آن را برای کارکنان فروشگاهی و انتظامات بسیار کاربردی کرده است.",
+      "descEn": "Simple rotary channel selection, crisp UHF 3W–5W performance, LED torch, and CTCSS/DCS privacy coding make the BF-888S the go-to budget radio for commercial teams.",
+      "descAr": "اختيار سهل للقنوات مع أداء UHF بقدرة 3–5 واط ومصباح LED وتشفير CTCSS/DCS للفرق التجارية.",
+      "price": 1350000,
+      "originalPrice": 1600000,
+      "discountPercent": 16,
+      "stock": 48,
+      "rating": 4.6,
+      "reviewCount": 210,
+      "isFeatured": false,
+      "isNewArrival": false,
+      "isBestSeller": true,
+      "licenseFree": false,
+      "imagePrimary": "/images/products/compact-888s.png",
+      "imageSecondary": "/images/products/accessories-kit.png",
+      "freqBand": "UHF 400–470 MHz",
+      "powerOutput": "3W–5W",
+      "channels": 16,
+      "rangeKm": "2–4 km",
+      "batteryMah": 1500,
+      "ipRating": "IP52",
+      "modulation": "Analog FM",
+      "specsJson": [
+        {
+          "labelFa": "فرکانس",
+          "labelEn": "Frequency",
+          "labelAr": "التردد",
+          "valueFa": "UHF 400–470 MHz",
+          "valueEn": "UHF 400–470 MHz",
+          "valueAr": "UHF 400–470 MHz"
+        },
+        {
+          "labelFa": "کانال",
+          "labelEn": "Channels",
+          "labelAr": "القنوات",
+          "valueFa": "۱۶ کانال حافظه",
+          "valueEn": "16 Memory Channels",
+          "valueAr": "16 قناة"
+        },
+        {
+          "labelFa": "پورت لوازم جانبی",
+          "labelEn": "Accessory Jack",
+          "labelAr": "منفذ الملحقات",
+          "valueFa": "سوکت استاندارد ۲ پین کنوود",
+          "valueEn": "2-Pin Kenwood Standard",
+          "valueAr": "منفذ قياسي ثنائي الدبابيس"
+        }
+      ],
+      "variantsJson": [
+        {
+          "id": "single",
+          "labelFa": "تک دستگاه اورجینال با هولوگرام",
+          "labelEn": "Single Original Unit",
+          "labelAr": "جهاز واحد أصلي",
+          "priceDelta": 0
+        },
+        {
+          "id": "pack4",
+          "labelFa": "پک ۴ عددی ست‌شده برای مجموعه",
+          "labelEn": "4-Unit Team Set (Pre-Synced)",
+          "labelAr": "باقة 4 أجهزة مبرمجة معاً",
+          "priceDelta": 3950000
+        }
+      ]
+    },
+    {
+      "slug": "motorola-gt-10-license-free",
+      "sku": "AL-MOT-GT10",
+      "brandSlug": "motorola",
+      "brandName": "Motorola",
+      "categorySlug": "license-free",
+      "nameFa": "بی‌سیم مجاز بدون نیاز به مجوز موتورولا GT-10",
+      "nameEn": "Motorola GT-10 CRA-Compliant License-Free",
+      "nameAr": "موتورولا GT-10 المرخص بدون حاجة لتصريح",
+      "shortFa": "دارای تاییدیه سازمان تنظیم مقررات (۰.۵ وات مجاز) با ۲۰ کانال ثابت قانونی",
+      "shortEn": "Official CRA-compliant 0.5W UHF transceiver with 20 fixed legal channels",
+      "shortAr": "معتمد بقدرة 0.5 واط قانونية مع 20 قناة ثابتة للاستخدام العام والتجاري",
+      "descFa": "موتورولا GT-10 مخصوص کسب‌وکارها و افرادی طراحی شده که به یک بی‌سیم کاملاً قانونی، بدون دردسر مجوز و با کیفیت ساخت بالا نیاز دارند. پشتیبانی از هندزفری بادیگاردی ۲ پین و بدنه مقاوم IP53 از مزایای کلیدی این مدل است.",
+      "descEn": "Motorola GT-10 operates strictly on 20 fixed, compliant 0.5W channels—ideal for corporate events, clinics, malls, and security staff requiring legal certainty.",
+      "descAr": "يعمل موتورولا GT-10 على 20 قناة قانونية ثابتة بقدرة 0.5 واط ومثالي للمراكز التجارية والعيادات والفعاليات.",
+      "price": 3850000,
+      "originalPrice": 4300000,
+      "discountPercent": 10,
+      "stock": 22,
+      "rating": 4.8,
+      "reviewCount": 53,
+      "isFeatured": false,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "licenseFree": true,
+      "imagePrimary": "/images/products/compact-888s.png",
+      "imageSecondary": "/images/products/family-g9pro.png",
+      "freqBand": "UHF 400–470 MHz (CRA)",
+      "powerOutput": "0.5W Legal",
+      "channels": 20,
+      "rangeKm": "1–3 km",
+      "batteryMah": 1500,
+      "ipRating": "IP53",
+      "modulation": "Analog FM (Compliant)",
+      "specsJson": [
+        {
+          "labelFa": "وضعیت مجوز",
+          "labelEn": "Compliance",
+          "labelAr": "التوافق القانوني",
+          "valueFa": "تاییدیه کامل سازمان تنظیم مقررات",
+          "valueEn": "CRA License-Free Certified",
+          "valueAr": "معتمد بدون ترخيص"
+        },
+        {
+          "labelFa": "توان خروجی",
+          "labelEn": "Output Power",
+          "labelAr": "القدرة",
+          "valueFa": "۰.۵ وات (۵۰۰ میلی‌وات مجاز)",
+          "valueEn": "0.5W (500 mW)",
+          "valueAr": "0.5 واط"
+        },
+        {
+          "labelFa": "وزن",
+          "labelEn": "Weight",
+          "labelAr": "الوزن",
+          "valueFa": "۱۵۵ گرم فوق‌سبک",
+          "valueEn": "155g Ultra-Light",
+          "valueAr": "155 جرام"
+        }
+      ],
+      "variantsJson": [
+        {
+          "id": "single",
+          "labelFa": "تک دستگاه + شارژر + گیره",
+          "labelEn": "Single Unit + Dock",
+          "labelAr": "جهاز واحد + شاحن",
+          "priceDelta": 0
+        },
+        {
+          "id": "pair-ear",
+          "labelFa": "پک جفتی + ۲ عدد هندزفری بادیگاردی",
+          "labelEn": "Twin Pack + 2 Earpieces",
+          "labelAr": "طقم مزدوج + سماعتين",
+          "priceDelta": 4100000
+        }
+      ]
+    },
+    {
+      "slug": "tanin-gp22-accessories-kit",
+      "sku": "AL-TAN-KIT22",
+      "brandSlug": "tanin-tyt",
+      "brandName": "Tanin / TYT",
+      "categorySlug": "accessories",
+      "nameFa": "پکیج باتری اورجینال طنین GP-22 و ملزومات جانبی",
+      "nameEn": "Tanin GP-22 Original Li-Ion Battery & Field Kit",
+      "nameAr": "بطارية طنين GP-22 الأصلية وطقم الملحقات الميدانية",
+      "shortFa": "باتری لیتیوم-یون ۲۰۰۰ میلی‌آمپر اصلی با مدار محافظ PCM، هندزفری مخفی و آنتن گین بالا",
+      "shortEn": "Original 2000mAh Li-Ion battery with PCM protection, covert acoustic tube & SMA antenna",
+      "shortAr": "بطارية ليثيوم أصلية 2000mAh مع دائرة حماية PCM وسماعة سرية وهوائي تقوية",
+      "descFa": "تضمین پایداری شیفت کاری با باتری‌های لیتیوم-یون اورجینال دارای هولوگرام، مدار محافظ اتصال کوتاه (PCM)، آنتن شلاقی SMA-F و هندزفری شلنگی شفاف بادیگاردی سازگار با سری طنین، بائوفنگ و کنوود.",
+      "descEn": "Keep field crews operational across double shifts with genuine PCM-protected 7.4V Li-Ion packs, transparent covert acoustic tube earpieces, and flexible high-gain SMA antennas.",
+      "descAr": "حافظ على استمرارية فرق العمل مع بطاريات ليثيوم أصلية 7.4 فولت محمية بدائرة PCM وسماعة سرية وهوائيات SMA.",
+      "price": 1180000,
+      "originalPrice": 1400000,
+      "discountPercent": 16,
+      "stock": 40,
+      "rating": 4.8,
+      "reviewCount": 38,
+      "isFeatured": false,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "licenseFree": true,
+      "imagePrimary": "/images/products/accessories-kit.png",
+      "imageSecondary": "/images/products/compact-888s.png",
+      "freqBand": "SMA-F / 7.4V DC / 2-Pin",
+      "powerOutput": "2000 mAh",
+      "channels": 16,
+      "rangeKm": "+30% Gain",
+      "batteryMah": 2000,
+      "ipRating": "PCM Protected",
+      "modulation": "Universal Accessory",
+      "specsJson": [
+        {
+          "labelFa": "ولتاژ و ظرفیت",
+          "labelEn": "Voltage & Capacity",
+          "labelAr": "الجهد والسعة",
+          "valueFa": "۷.۴ ولت — ۲۰۰۰ میلی‌آمپرساعت",
+          "valueEn": "7.4V — 2000 mAh Li-Ion",
+          "valueAr": "7.4 فولت — 2000 مللي أمبير"
+        },
+        {
+          "labelFa": "مدار ایمنی",
+          "labelEn": "Safety Circuit",
+          "labelAr": "دائرة الأمان",
+          "valueFa": "PCM محافظ شارژ بیش‌ازحد و اتصال کوتاه",
+          "valueEn": "PCM Overcharge & Short Protection",
+          "valueAr": "PCM حماية من الشحن الزائد"
+        },
+        {
+          "labelFa": "سازگاری",
+          "labelEn": "Compatibility",
+          "labelAr": "التوافق",
+          "valueFa": "طنین GP-22 / بائوفنگ / کنوود ۲ پین",
+          "valueEn": "Tanin GP-22 / Baofeng / Kenwood 2-Pin",
+          "valueAr": "طنين GP-22 / باوفنغ / كينوود"
+        }
+      ],
+      "variantsJson": [
+        {
+          "id": "bat-only",
+          "labelFa": "فقط باتری اورجینال GP-22",
+          "labelEn": "Battery Pack Only",
+          "labelAr": "البطارية فقط",
+          "priceDelta": 0
+        },
+        {
+          "id": "full-kit",
+          "labelFa": "پکیج کامل (باتری + هندزفری مخفی + آنتن بلند)",
+          "labelEn": "Complete Field Kit (Battery + Earpiece + Whip)",
+          "labelAr": "الطقم الكامل (بطارية + سماعة + هوائي)",
+          "priceDelta": 650000
+        }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "analog-vs-dmr-digital-radio-guide",
+      "categoryFa": "بررسی تخصصی",
+      "categoryEn": "Technical Review",
+      "categoryAr": "مراجعة تقنية",
+      "dateFa": "۱۲ آبان ۱۴۰۴",
+      "dateEn": "Nov 03, 2025",
+      "dateAr": "٣ نوفمبر ٢٠٢٥",
+      "readMinutes": 6,
+      "titleFa": "بی‌سیم آنالوگ یا دیجیتال DMR؟ مقایسه کامل برای سازمان‌ها و تیم‌ها",
+      "titleEn": "Analog FM vs. Digital DMR: Which Architecture Fits Your Fleet?",
+      "titleAr": "الأجهزة التناظرية أم الرقمية DMR؟ مقارنة شاملة للمؤسسات والفرق",
+      "excerptFa": "فناوری دیجیتال TDMA صدای شفاف‌تر، حذف نویز هوشمند و تا ۴۰٪ شارژدهی بیشتر دارد؛ اما چه زمانی مدل‌های آنالوگ انتخاب منطقی‌تری هستند؟",
+      "excerptEn": "TDMA digital modulation delivers noise-free voice, AES encryption, and up to 40% longer battery life—yet analog FM remains unbeatable for simplicity.",
+      "excerptAr": "توفر تقنية TDMA الرقمية صوتاً أنقى وعزلاً ذكياً للضوضاء وعمر بطارية أطول بنسبة تصل إلى 40%.",
+      "contentFa": "انتخاب میان بی‌سیم آنالوگ و دیجیتال DMR (Digital Mobile Radio) یکی از کلیدی‌ترین تصمیم‌ها هنگام تجهیز ناوگان یا پروژه صنعتی است.\n\nدر سیستم‌های دیجیتال DMR، صدای شما پیش از ارسال به بسته‌های دیجیتال تبدیل شده و با استاندارد TDMA دو اسلات زمانی روی یک کانال ۱۲.۵ کیلوهرتزی ایجاد می‌شود. این یعنی بدون خرید فرکانس جدید، ظرفیت تماس هم‌زمان شما دو برابر می‌شود.\n\nعلاوه بر این، تراشه‌های پردازش سیگنال دیجیتال (DSP) صدای باد، موتور ماشین‌آلات صنعتی و شلوغی محیط را فیلتر کرده و تنها صدای انسانی را منتقل می‌کنند. همچنین با کاهش زمان فعال بودن فرستنده در هر چرخه TDMA، باتری دستگاه تا ۴۰ درصد بیشتر دوام می‌آورد.\n\nبا این حال، برای پروژه‌های کوتاه‌مدت، فروشگاه‌ها یا گروه‌هایی که با تجهیزات آنالوگ موجود سازگار هستند، مدل‌های آنالوگ باکیفیت (یا مدل‌های دوحالته مانند موتورولا DP1400) بهترین بازگشت سرمایه را فراهم می‌کنند.",
+      "contentEn": "Choosing between traditional Analog FM and Digital Mobile Radio (DMR) is one of the highest-impact decisions when equipping a field team or industrial facility.\n\nWith DMR Tier II TDMA architecture, analog voice is sampled into digital packets across two independent 12.5 kHz time slots—effectively doubling channel capacity on a single licensed frequency.\n\nDigital DSP vocoders actively separate human speech from heavy machinery, wind gusts, and urban traffic noise. Because the transmitter only pulses during its assigned time slot, battery endurance improves by up to 40% compared to continuous analog FM transmission.\n\nFor organizations transitioning gradually, dual-mode radios such as the Motorola DP1400 and Hytera PD405 operate seamlessly on both analog and digital channels.",
+      "contentAr": "يعد الاختيار بين أجهزة الراديو التناظرية والرقمية DMR من أهم القرارات عند تجهيز فرق العمل الميدانية أو المنشآت الصناعية.\n\nتضاعف تقنية TDMA سعة القناة الواحدة وتفصل الصوت البشري عن ضجيج الآلات والرياح مع إطالة عمر البطارية بنسبة 40%.",
+      "image": "/images/blog/dmr-vs-analog.png",
+      "tagsJson": [
+        "DMR Tier II",
+        "TDMA",
+        "Motorola DP1400",
+        "Hytera"
+      ]
+    },
+    {
+      "slug": "how-to-choose-walkie-talkie-buying-guide",
+      "categoryFa": "راهنمای خرید",
+      "categoryEn": "Buying Guide",
+      "categoryAr": "دليل الشراء",
+      "dateFa": "۵ آبان ۱۴۰۴",
+      "dateEn": "Oct 27, 2025",
+      "dateAr": "٢٧ أكتوبر ٢٠٢٥",
+      "readMinutes": 7,
+      "titleFa": "راهنمای جامع خرید بی‌سیم: UHF، VHF یا مجاز بدون مجوز؟",
+      "titleEn": "Complete Radio Buying Guide: UHF, VHF, or License-Free PMR446?",
+      "titleAr": "الدليل الشامل لشراء الأجهزة اللاسلكية: UHF أم VHF أم بدون ترخيص؟",
+      "excerptFa": "برد واقعی، نفوذ موج در ساختمان، ظرفیت باتری و قوانین سازمان تنظیم مقررات؛ چهار فاکتور حیاتی پیش از انتخاب واکی‌تاکی.",
+      "excerptEn": "Real-world line-of-sight range, indoor wall penetration, battery mAh, and CRA regulatory compliance explained clearly.",
+      "excerptAr": "المدى الفعلي، اختراق الجدران، سعة البطارية والقوانين التنظيمية؛ أربعة عوامل حاسمة قبل الشراء.",
+      "contentFa": "بسیاری از خریداران هنگام انتخاب بی‌سیم تنها به عدد تبلیغاتی برد روی جعبه توجه می‌کنند، در حالی که فیزیک انتشار امواج رادیویی به باند فرکانسی و محیط استفاده وابسته است.\n\n۱. باند UHF (۴۰۰ تا ۴۷۰ مگاهرتز): طول موج کوتاه‌تر دارد و به‌خوبی از دیوارهای بتنی، سازه‌های فلزی و طبقات ساختمان نفوذ می‌کند. بهترین گزینه برای محیط شهری، کارخانه و برج‌های اداری است.\n\n۲. باند VHF (۱۳۶ تا ۱۷۴ مگاهرتز): طول موج بلندتر دارد و در فضای باز، دشت، دریا و جاده مسافت بیشتری را با مانع کمتر طی می‌کند.\n\n۳. مدل‌های مجاز بدون مجوز (۰.۵ وات / PMR446): مانند موتورولا GT-10 یا T82 Extreme که بدون نیاز به پروانه تخصصی، ارتباط امن و قانونی را در اختیار کسب‌وکارها و سفرهای گروهی می‌گذارند.",
+      "contentEn": "Propagating RF waves obey physics rather than marketing claims. Understanding how frequency bands interact with terrain prevents costly mistakes.\n\n1. UHF (400–470 MHz): Shorter wavelengths excel at penetrating reinforced concrete, steel warehouse frames, and dense urban canyons.\n\n2. VHF (136–174 MHz): Longer wavelengths travel farther across open valleys, highways, and coastal waters with minimal obstruction.\n\n3. License-Free 0.5W / PMR446: Models like Motorola GT-10 and T82 Extreme provide instant legal operation without frequency licensing paperwork.",
+      "contentAr": "تعتمد مسافة الاتصال الفعلية على فيزياء انتشار الموجات اللاسلكية وبيئة التشغيل.\n\nنطاق UHF مثالي لاختراق المباني الخرسانية والمنشآت، بينما يتفوق VHF في المساحات المفتوحة والطرق والبحار.",
+      "image": "/images/blog/mountain-expedition.png",
+      "tagsJson": [
+        "UHF vs VHF",
+        "PMR446",
+        "CRA Compliance"
+      ]
+    },
+    {
+      "slug": "marine-vhf-safety-channel-16",
+      "categoryFa": "آموزش ایمنی",
+      "categoryEn": "Safety Protocol",
+      "categoryAr": "بروتوكول السلامة",
+      "dateFa": "۲۸ مهر ۱۴۰۴",
+      "dateEn": "Oct 20, 2025",
+      "dateAr": "٢٠ أكتوبر ٢٠٢٥",
+      "readMinutes": 5,
+      "titleFa": "۵ نکته حیاتی ایمنی در استفاده از بی‌سیم دریایی و کانال ۱۶ اضطراری",
+      "titleEn": "5 Essential Marine VHF Safety Rules & Channel 16 Protocol",
+      "titleAr": "5 قواعد أساسية للسلامة في أجهزة VHF البحرية وبروتوكول القناة 16",
+      "excerptFa": "از گوش‌به‌زنگ بودن روی کانال ۱۶ بین‌المللی تا تست شناوری و تخلیه آب AquaQuake پیش از حرکت شناور.",
+      "excerptEn": "From continuous Channel 16 watchkeeping to AquaQuake speaker clearing and IP57 float checks before setting sail.",
+      "excerptAr": "من المراقبة المستمرة للقناة 16 الدولية إلى فحص الطفو وتنظيف السماعة قبل الإبحار.",
+      "contentFa": "در دریانوردی و قایق‌رانی ساحلی، تلفن همراه پس از چند مایل از دکل‌های ساحلی خارج می‌شود و تنها راه ارتباطی مطمئن، رادیو VHF دریایی است.\n\nکانال ۱۶ (فرکانس ۱۵۶.۸ مگاهرتز) کانال بین‌المللی اضطرار و فراخوانی است. همیشه قابلیت Dual Watch دستگاه (مانند آیکام IC-M37) را فعال نگه دارید تا هم‌زمان با مکالمه کاری روی کانال دیگر، پیام‌های اضطراری را از دست ندهید.\n\nپیش از حرکت از شارژ کامل باتری لیتیومی و سلامت واشر ضدآب درب باتری اطمینان حاصل کنید.",
+      "contentEn": "Beyond a few nautical miles offshore, cellular coverage vanishes—making a floating VHF marine radio your primary lifeline.\n\nChannel 16 (156.800 MHz) serves as the international distress and hailing frequency. Keep Dual/Tri-Watch enabled on radios like the ICOM IC-M37 so operational chatter never blocks emergency alerts.",
+      "contentAr": "في الملاحة البحرية تتوقف شبكات الهاتف المحمول بعد أميال قليلة من الساحل، مما يجعل جهاز VHF البحري وسيلة الاتصال الموثوقة الوحيدة.",
+      "image": "/images/products/marine-icm37.png",
+      "tagsJson": [
+        "Marine VHF",
+        "Channel 16",
+        "ICOM IC-M37"
+      ]
+    },
+    {
+      "slug": "vehicle-mobile-radio-installation-tips",
+      "categoryFa": "فنی و نصب",
+      "categoryEn": "Installation",
+      "categoryAr": "التقنية والتركيب",
+      "dateFa": "۲۰ مهر ۱۴۰۴",
+      "dateEn": "Oct 12, 2025",
+      "dateAr": "١٢ أكتوبر ٢٠٢٥",
+      "readMinutes": 5,
+      "titleFa": "نصب اصولی بی‌سیم خودرویی؛ ۴ اشتباهی که برد دستگاه را نصف می‌کند",
+      "titleEn": "Vehicle Mobile Radio Installation: 4 Mistakes That Cut Range in Half",
+      "titleAr": "تركيب أجهزة المركبات بشكل احترافي: 4 أخطاء تقلل المدى إلى النصف",
+      "excerptFa": "تغذیه مستقیم از باتری، انتخاب مرکز سقف برای آنتن و بررسی SWR؛ نکات طلایی نصب کنوود TK-7302 و مدل‌های خودرویی.",
+      "excerptEn": "Direct battery fusing, roof ground-plane antenna placement, and SWR tuning for Kenwood TK-7302 mobile units.",
+      "excerptAr": "التغذية المباشرة من البطارية، وضع الهوائي في منتصف السقف، وفحص SWR لضمان أقصى مدى.",
+      "contentFa": "یک بی‌سیم ۵۰ واتی خودرویی تنها زمانی به برد واقعی خود می‌رسد که آنتن و تغذیه آن به‌درستی نصب شده باشند.\n\nنصب آنتن در وسط سقف فلزی خودرو بهترین صفحه زمین (Ground Plane) را ایجاد می‌کند. هرگز از کابل فندکی برای دستگاه‌های بالای ۵ وات استفاده نکنید؛ سیم‌کشی مستقیم با فیوز حفاظتی به قطب باتری ضروری است تا هنگام فشردن کلید PTT افت ولتاژ رخ ندهد.",
+      "contentEn": "A 50W mobile transceiver like the Kenwood TK-7302 only achieves peak range when paired with a proper ground plane and clean DC power.\n\nMounting the antenna at the geometric center of a metallic roof ensures omnidirectional radiation, while direct fused battery leads prevent voltage sag during high-power TX.",
+      "contentAr": "لا يصل جهاز المركبة بقدرة 50 واط إلى مداه الحقيقي إلا عند تركيب الهوائي والتغذية الكهربائية بشكل صحيح ومباشر من البطارية.",
+      "image": "/images/products/mobile-tk7302.png",
+      "tagsJson": [
+        "Mobile Radio",
+        "SWR Tuning",
+        "Kenwood TK-7302"
+      ]
+    }
+  ]
+}
