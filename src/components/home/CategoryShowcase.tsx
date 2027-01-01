@@ -2,9 +2,10 @@
 
 import Link from "@/lib/router";
 import { ArrowUpRight, Radio } from "lucide-react";
-import { CATEGORIES } from "@/data/catalog";
+import type { CategoryMeta } from "@/data/catalog";
 import type { ProductRow } from "@/types/store";
 import { useLang } from "@/i18n/LanguageContext";
+import { useHomeContent } from "@/hooks/useHomeContent";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 
@@ -16,14 +17,17 @@ const ACCENT_STYLES: Record<"amber" | "emerald" | "ice", string> = {
 
 export default function CategoryShowcase({
   products,
+  categories,
 }: {
   products: ProductRow[];
+  categories: CategoryMeta[];
 }) {
   const { t, pick, fmt } = useLang();
+  const home = useHomeContent();
 
   // Asymmetric bento layout: 2 featured wide categories + 6 varied grid cards
-  const leadCategories = CATEGORIES.slice(0, 2);
-  const secondaryCategories = CATEGORIES.slice(2);
+  const leadCategories = categories.slice(0, 2);
+  const secondaryCategories = categories.slice(2);
 
   const getCategoryProduct = (slug: string) =>
     products.find((p) => p.categorySlug === slug);
@@ -36,15 +40,15 @@ export default function CategoryShowcase({
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow={t.home.catEyebrow}
-            title={t.home.catTitle}
-            sub={t.home.catSub}
+            eyebrow={home.catEyebrow}
+            title={home.catTitle}
+            sub={home.catSub}
           />
           <Link
             href="/shop"
             className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-extrabold text-[var(--fg)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
-            <span>{t.home.featuredAll}</span>
+            <span>{home.featuredAll}</span>
             <ArrowUpRight className="size-4 rtl:-scale-x-100" />
           </Link>
         </div>
@@ -82,7 +86,7 @@ export default function CategoryShowcase({
                   </div>
 
                   <div className="relative z-10 mt-6 flex items-center gap-2 text-xs font-extrabold text-[var(--fg)] group-hover:text-[var(--accent)]">
-                    <span>{t.home.catExplore}</span>
+                    <span>{home.catExplore}</span>
                     <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
                   </div>
 

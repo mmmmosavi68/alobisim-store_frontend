@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "@/lib/router";
-import { BRANDS } from "@/data/catalog";
+import type { BrandMeta } from "@/data/catalog";
 import { useLang } from "@/i18n/LanguageContext";
+import { useHomeContent } from "@/hooks/useHomeContent";
 
 const SPECS_TAGS = [
   "DMR TIER II",
@@ -15,15 +16,16 @@ const SPECS_TAGS = [
   "CTCSS / DCS SCRAMBLER",
 ];
 
-export default function BrandMarquee() {
-  const { t, dir } = useLang();
+export default function BrandMarquee({ brands }: { brands: BrandMeta[] }) {
+  const { dir } = useLang();
+  const home = useHomeContent();
   const revDir = dir === "rtl" ? 1 : -1;
 
   return (
     <section className="relative overflow-hidden border-y border-[var(--border)] bg-[var(--surface)]/65 py-8">
       <div className="mx-auto mb-5 max-w-7xl px-6 text-center">
         <span className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-[var(--muted)]">
-          {t.home.marqueeTop}
+          {home.marqueeTop}
         </span>
       </div>
 
@@ -33,7 +35,7 @@ export default function BrandMarquee() {
           className="marquee-track flex shrink-0 items-center gap-4 px-2"
           style={{ ["--dir" as string]: revDir }}
         >
-          {[...BRANDS, ...BRANDS, ...BRANDS].map((b, idx) => (
+          {[...brands, ...brands, ...brands].map((b, idx) => (
             <Link
               key={`${b.slug}-${idx}`}
               href={`/brand/${b.slug}`}

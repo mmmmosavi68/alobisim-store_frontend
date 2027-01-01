@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import type { ProductRow } from "@/types/store";
-import { BRANDS, CATEGORIES } from "@/data/catalog";
+import { BRANDS, CATEGORIES, type BrandMeta, type CategoryMeta } from "@/data/catalog";
 import { catalogService, type ProductQueryResult } from "@/services/catalogService";
 import { useLang } from "@/i18n/LanguageContext";
 import SplitWords from "@/components/ui/SplitWords";
@@ -28,8 +28,12 @@ type SortType = "featured" | "newest" | "price-asc" | "price-desc" | "rating";
 
 export default function ShopClient({
   initialProducts,
+  categories = CATEGORIES,
+  brands = BRANDS,
 }: {
   initialProducts: ProductRow[];
+  categories?: CategoryMeta[];
+  brands?: BrandMeta[];
 }) {
   const { t, dir, pick, fmt, fmtPrice } = useLang();
   const searchParams = useSearchParams();
@@ -150,7 +154,7 @@ export default function ShopClient({
       });
     }
     if (category !== "all") {
-      const cat = CATEGORIES.find((c) => c.slug === category);
+      const cat = categories.find((c) => c.slug === category);
       chips.push({
         key: "category",
         label: cat ? pick(cat.nameFa, cat.nameEn, cat.nameAr) : category,
@@ -158,7 +162,7 @@ export default function ShopClient({
       });
     }
     if (brand !== "all") {
-      const b = BRANDS.find((x) => x.slug === brand);
+      const b = brands.find((x) => x.slug === brand);
       chips.push({
         key: "brand",
         label: b ? b.name : brand,
@@ -250,7 +254,7 @@ export default function ShopClient({
           >
             {t.shop.allCategories}
           </button>
-          {CATEGORIES.map((c) => (
+          {categories.map((c) => (
             <button
               key={c.slug}
               type="button"
@@ -284,7 +288,7 @@ export default function ShopClient({
           >
             {t.shop.allBrands}
           </button>
-          {BRANDS.map((b) => (
+          {brands.map((b) => (
             <button
               key={b.slug}
               type="button"
@@ -421,7 +425,7 @@ export default function ShopClient({
             </div>
 
             <div className="flex flex-wrap gap-2 lg:max-w-md lg:justify-end">
-              {CATEGORIES.slice(0, 6).map((c) => (
+              {categories.slice(0, 6).map((c) => (
                 <Link
                   key={c.slug}
                   href={`/category/${c.slug}`}

@@ -13,9 +13,11 @@ import InteractiveProduct from "@/components/product-visualization/InteractivePr
 export default function CategoryClient({
   category,
   products,
+  categories = CATEGORIES,
 }: {
   category: CategoryMeta;
   products: ProductRow[];
+  categories?: CategoryMeta[];
 }) {
   const { t, pick, fmt } = useLang();
 
@@ -92,7 +94,7 @@ export default function CategoryClient({
 
             {/* Sibling Category Quick Switcher */}
             <div className="mt-8 flex flex-wrap gap-2">
-              {CATEGORIES.map((c) => (
+              {categories.map((c) => (
                 <Link
                   key={c.slug}
                   href={`/category/${c.slug}`}

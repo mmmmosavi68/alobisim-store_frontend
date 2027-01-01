@@ -3,7 +3,7 @@ import { RouterProvider, usePathname } from "@/lib/router";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider, useLang } from "@/i18n/LanguageContext";
 import { AuthProvider } from "@/context/AuthContext";
-import { StoreProvider } from "@/context/StoreContext";
+import { StoreProvider, useStore } from "@/context/StoreContext";
 import AppShell from "@/components/layout/AppShell";
 import HomeClient from "@/components/home/HomeClient";
 import ShopClient from "@/components/shop/ShopClient";
@@ -17,19 +17,15 @@ import ContactPage from "@/pages/ContactPage";
 import AccountPage from "@/pages/AccountPage";
 import CheckoutPage from "@/pages/CheckoutPage";
 import NotFoundPage from "@/pages/NotFoundPage";
-import {
-  BLOG_POSTS,
-  PRODUCTS,
-  getBlogPost,
-  getProduct,
-  getRelatedPosts,
-  getRelatedProducts,
-} from "@/data/store";
-import { getBrandBySlug, getCategoryBySlug } from "@/data/catalog";
+import { BLOG_POSTS, getBlogPost, getRelatedProducts } from "@/data/store";
+import { IS_BACKEND_CONFIGURED } from "@/lib/apiClient";
+
 
 function RouteView() {
   const pathname = usePathname();
   const { pick, t } = useLang();
+  const { products, categories, brands, articles } = useStore();
+  const posts = IS_BACKEND_CONFIGURED ? articles : BLOG_POSTS;
 
   useEffect(() => {
     const base = pick(
@@ -57,15 +53,15 @@ function RouteView() {
   }, [pathname, pick, t]);
 
   if (pathname === "/") {
-    return <HomeClient products={PRODUCTS} posts={BLOG_POSTS} />;
+    return <HomeClient products={products} posts={posts} categories={categories} brands={brands} />;
   }
 
   if (pathname === "/shop") {
-    return <ShopClient initialProducts={PRODUCTS} />;
+    return <ShopClient initialProducts={products} categories={categories} brands={brands} />;
   }
 
   if (pathname === "/blog") {
-    return <BlogListClient posts={BLOG_POSTS} />;
+    return <BlogListClient posts={posts} />;
   }
 
   if (pathname === "/about") {
@@ -86,7 +82,7 @@ function RouteView() {
 
   if (pathname.startsWith("/product/")) {
     const slug = decodeURIComponent(pathname.slice("/product/".length));
-    const product = getProduct(slug);
+    const product = products.find((item) => item.slug === slug);
     if (!product) return <NotFoundPage />;
     return (
       <ProductDetailClient
@@ -98,26 +94,26 @@ function RouteView() {
 
   if (pathname.startsWith("/category/")) {
     const slug = decodeURIComponent(pathname.slice("/category/".length));
-    const category = getCategoryBySlug(slug);
+    const category = categories.find((item) => item.slug === slug) || null;
     if (!category) return <NotFoundPage />;
-    const items = PRODUCTS.filter((p) => p.categorySlug === category.slug);
-    return <CategoryClient category={category} products={items} />;
+    const items = products.filter((p) => p.categorySlug === category.slug);
+    return <CategoryClient category={category} products={items} categories={categories} />;
   }
 
   if (pathname.startsWith("/brand/")) {
     const slug = decodeURIComponent(pathname.slice("/brand/".length));
-    const brand = getBrandBySlug(slug);
+    const brand = brands.find((item) => item.slug === slug) || null;
     if (!brand) return <NotFoundPage />;
-    const items = PRODUCTS.filter((p) => p.brandSlug === brand.slug);
-    return <BrandClient brand={brand} products={items} />;
+    const items = products.filter((p) => p.brandSlug === brand.slug);
+    return <BrandClient brand={brand} products={items} brands={brands} />;
   }
 
   if (pathname.startsWith("/blog/")) {
     const slug = decodeURIComponent(pathname.slice("/blog/".length));
-    const post = getBlogPost(slug);
+    const post = posts.find((item) => item.slug === slug) ?? (!IS_BACKEND_CONFIGURED ? getBlogPost(slug) : undefined);
     if (!post) return <NotFoundPage />;
     return (
-      <BlogArticleClient post={post} related={getRelatedPosts(post, 3)} />
+      <BlogArticleClient post={post} related={posts.filter((item) => item.slug !== post.slug).slice(0, 3)} />
     );
   }
 

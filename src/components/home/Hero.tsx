@@ -18,16 +18,15 @@ import {
 } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import { useReady } from "@/context/ReadyContext";
+import { useStore } from "@/context/StoreContext";
 import { usePrefersReducedMotion } from "@/hooks/useMedia";
 import { EASE } from "@/lib/motion";
 import Link from "@/lib/router";
-import { HERO_SLIDES } from "@/data/heroSlides";
-import { getProduct } from "@/data/store";
+import { HERO_SLIDES, type HeroSlide, type Tri } from "@/data/heroSlides";
 import SplitWords from "@/components/ui/SplitWords";
 import MagneticButton from "@/components/ui/MagneticButton";
 
 const SLIDE_MS = 6500;
-const COUNT = HERO_SLIDES.length;
 
 const SLIDE_THEME: Record<
   string,
@@ -72,6 +71,29 @@ const SLIDE_THEME: Record<
 export default function Hero() {
   const { t, lang, dir, pick, fmt, fmtPrice } = useLang();
   const ready = useReady();
+  const { products, sliders, siteSettings } = useStore();
+  let homeCms: any = {};
+  try { homeCms = JSON.parse(siteSettings["SiteContent:Home"] || "{}"); } catch { /* use API slider text */ }
+  const localizedHeroSlides = Array.isArray(homeCms?.heroSlides) ? homeCms.heroSlides : [];
+  const asTri = (value: any, fallback: string): Tri => typeof value === "string"
+    ? { fa: value, en: value, ar: value }
+    : { fa: value?.fa ?? fallback, en: value?.en ?? fallback, ar: value?.ar ?? fallback };
+  const slides: HeroSlide[] = sliders.length ? sliders.map((item) => {
+    const custom = localizedHeroSlides.find((entry: any) => String(entry.id) === String(item.id));
+    return {
+      id: `cms-${item.id}`,
+      image: item.imageUrl,
+      focus: custom?.focus || "50%",
+      productSlug: item.targetUrl?.startsWith("/product/") ? item.targetUrl.slice("/product/".length) : "",
+      tab: asTri(custom?.tab, item.title),
+      badge: asTri(custom?.badge, ""),
+      title: asTri(custom?.title, item.title),
+      text: asTri(custom?.text, item.subtitle ?? ""),
+      cta: asTri(custom?.cta, item.buttonText || "مشاهده"),
+      href: item.targetUrl || "/shop",
+    };
+  }) : HERO_SLIDES;
+  const count = slides.length;
   const reduced = usePrefersReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { amount: 0.35 });
@@ -82,21 +104,25 @@ export default function Hero() {
   const [holding, setHolding] = useState(false);
 
   const rtl = dir === "rtl";
-  const slide = HERO_SLIDES[index];
+  const slide = slides[Math.min(index, Math.max(0, count - 1))] ?? HERO_SLIDES[0];
   const themeMeta = SLIDE_THEME[slide.id] || SLIDE_THEME.mountain;
-  const product = getProduct(slide.productSlug);
+  const product = products.find((item) => item.slug === slide.productSlug);
   const autoplay = !reduced && !paused;
   const running = autoplay && ready && inView && !holding;
 
-  const go = useCallback((i: number) => setIndex((i + COUNT) % COUNT), []);
-  const next = useCallback(() => setIndex((i) => (i + 1) % COUNT), []);
-  const prev = useCallback(() => setIndex((i) => (i - 1 + COUNT) % COUNT), []);
+  const go = useCallback((i: number) => setIndex((i + count) % count), [count]);
+  const next = useCallback(() => setIndex((i) => (i + 1) % count), [count]);
+  const prev = useCallback(() => setIndex((i) => (i - 1 + count) % count), [count]);
 
   useEffect(() => {
-    HERO_SLIDES.forEach((s) => {
+    setIndex((current) => Math.min(current, Math.max(0, count - 1)));
+  }, [count]);
+
+  useEffect(() => {
+    slides.forEach((s) => {
       new Image().src = s.image;
     });
-  }, []);
+  }, [slides]);
 
   const holdProps = {
     onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && setHolding(true),
@@ -186,7 +212,7 @@ export default function Hero() {
             key={`${slide.id}-${lang}`}
             role="group"
             aria-roledescription="slide"
-            aria-label={`${index + 1} / ${COUNT}`}
+            aria-label={`${index + 1} / ${count}`}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
@@ -531,7 +557,7 @@ export default function Hero() {
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-7 md:px-8">
         <div className="flex items-end gap-4">
           <div className="flex flex-1 gap-2 sm:gap-4">
-            {HERO_SLIDES.map((s, i) => {
+            {slides.map((s, i) => {
               const active = i === index;
               return (
                 <button

@@ -9,10 +9,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { ProductRow } from "@/types/store";
+import type { BlogPostRow, ProductRow } from "@/types/store";
+import { BLOG_POSTS } from "@/data/store";
+import { PRODUCTS } from "@/data/store";
+import { catalogService } from "@/services/catalogService";
+import { apiRequest, IS_BACKEND_CONFIGURED } from "@/lib/apiClient";
+import { BRANDS, CATEGORIES, type BrandMeta, type CategoryMeta } from "@/data/catalog";
 
 export interface CartItem {
-  productId: number;
+  productId: string | number;
   slug: string;
   nameFa: string;
   nameEn: string;
@@ -28,7 +33,35 @@ export interface CartItem {
   maxStock: number;
 }
 
+export interface StorefrontSlider {
+  id: string;
+  title: string;
+  subtitle?: string | null;
+  buttonText?: string | null;
+  imageUrl: string;
+  mobileImageUrl?: string | null;
+  targetUrl?: string | null;
+  displayOrder: number;
+}
+export interface StorefrontBanner {
+  id: string; title: string; subtitle?: string | null; imageUrl: string;
+  mobileImageUrl?: string | null; targetUrl?: string | null; placement: number; displayOrder: number;
+}
+export interface StoreContactInfo {
+  title?: string; phone?: string | null; supportPhone?: string | null; email?: string | null;
+  address?: string | null; workingHours?: string | null; instagramUrl?: string | null;
+  telegramUrl?: string | null; whatsAppNumber?: string | null;
+}
 interface StoreContextValue {
+  products: ProductRow[];
+  categories: CategoryMeta[];
+  brands: BrandMeta[];
+  catalogLoading: boolean;
+  siteSettings: Record<string, string>;
+  sliders: StorefrontSlider[];
+  banners: StorefrontBanner[];
+  contactInfo: StoreContactInfo | null;
+  articles: BlogPostRow[];
   cart: CartItem[];
   wishlist: ProductRow[];
   cartCount: number;
@@ -40,11 +73,11 @@ interface StoreContextValue {
   quickViewProduct: ProductRow | null;
   setQuickViewProduct: (p: ProductRow | null) => void;
   addToCart: (product: ProductRow, variantId?: string, qty?: number) => void;
-  updateQty: (productId: number, variantId: string, qty: number) => void;
-  removeFromCart: (productId: number, variantId: string) => void;
+  updateQty: (productId: string | number, variantId: string, qty: number) => void;
+  removeFromCart: (productId: string | number, variantId: string) => void;
   clearCart: () => void;
   toggleWishlist: (product: ProductRow) => void;
-  isWishlisted: (productId: number) => boolean;
+  isWishlisted: (productId: string | number) => boolean;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -53,12 +86,62 @@ const CART_KEY = "alobisim-cart";
 const WISH_KEY = "alobisim-wishlist";
 
 export function StoreProvider({ children }: { children: ReactNode }) {
+  const [products, setProducts] = useState<ProductRow[]>(IS_BACKEND_CONFIGURED ? [] : PRODUCTS);
+  const [categories, setCategories] = useState<CategoryMeta[]>(IS_BACKEND_CONFIGURED ? [] : CATEGORIES);
+  const [brands, setBrands] = useState<BrandMeta[]>(IS_BACKEND_CONFIGURED ? [] : BRANDS);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [siteSettings, setSiteSettings] = useState<Record<string, string>>({});
+  const [sliders, setSliders] = useState<StorefrontSlider[]>([]);
+  const [banners, setBanners] = useState<StorefrontBanner[]>([]);
+  const [contactInfo, setContactInfo] = useState<StoreContactInfo | null>(null);
+  const [articles, setArticles] = useState<BlogPostRow[]>(IS_BACKEND_CONFIGURED ? [] : BLOG_POSTS);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<ProductRow[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<ProductRow | null>(null);
   const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      catalogService.queryProducts({ page: 1, pageSize: 100, sort: "featured" }).catch((error) => { console.error("Could not load products from API", error); return null; }),
+      catalogService.getCatalogMeta().catch((error) => { console.error("Could not load catalog metadata from API", error); return null; }),
+      IS_BACKEND_CONFIGURED ? apiRequest<any>("/api/v1/Storefront/home").catch((error) => { console.error("Could not load storefront content from API", error); return null; }) : Promise.resolve(null),
+    ])
+      .then(([result, meta, home]) => {
+        if (!active) return;
+        if (result?.source === "api") setProducts(result.items);
+        if (meta) { setCategories(meta.categories); setBrands(meta.brands); }
+        if (home) {
+          const settings: Record<string, string> = {};
+          for (const item of home.publicSettings ?? []) settings[item.key] = item.value;
+          setSiteSettings(settings);
+          setSliders((home.sliders ?? []).filter((item: any) => item.isActive !== false).sort((a: any, b: any) => a.displayOrder - b.displayOrder));
+          setBanners((home.banners ?? []).filter((item: any) => item.isActive !== false).sort((a: any, b: any) => a.displayOrder - b.displayOrder));
+          setContactInfo(home.contactInfo ?? null);
+          if (Array.isArray(home.latestArticles)) {
+            setArticles(home.latestArticles.map((item: any) => {
+              const published = item.publishedAtUtc ? new Date(item.publishedAtUtc) : new Date();
+              const date = published.toLocaleDateString();
+              const content = item.content ?? item.summary ?? "";
+              return {
+                id: item.id, slug: item.slug,
+                categoryFa: item.categoryName ?? "مجله فنی", categoryEn: item.categoryName ?? "Technical journal", categoryAr: item.categoryName ?? "المجلة الفنية",
+                dateFa: date, dateEn: date, dateAr: date, readMinutes: Math.max(1, Math.ceil(content.length / 900)),
+                titleFa: item.title, titleEn: item.title, titleAr: item.title,
+                excerptFa: item.summary ?? "", excerptEn: item.summary ?? "", excerptAr: item.summary ?? "",
+                contentFa: content, contentEn: content, contentAr: content,
+                image: item.coverImageUrl || "/images/blog/dmr-vs-analog.png", tagsJson: [], createdAt: published,
+              } as BlogPostRow;
+            }));
+          }
+        }
+      })
+      .catch((error) => console.error("Could not load catalog from API", error))
+      .finally(() => { if (active) setCatalogLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     try {
@@ -163,7 +246,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     []
   );
 
-  const updateQty = useCallback((productId: number, variantId: string, qty: number) => {
+  const updateQty = useCallback((productId: string | number, variantId: string, qty: number) => {
     setCart((prev) => {
       if (qty <= 0) {
         return prev.filter((i) => !(i.productId === productId && i.variantId === variantId));
@@ -178,7 +261,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const removeFromCart = useCallback((productId: number, variantId: string) => {
+  const removeFromCart = useCallback((productId: string | number, variantId: string) => {
     setCart((prev) =>
       prev.filter((i) => !(i.productId === productId && i.variantId === variantId))
     );
@@ -195,7 +278,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const isWishlisted = useCallback(
-    (productId: number) => wishlist.some((p) => p.id === productId),
+    (productId: string | number) => wishlist.some((p) => p.id === productId),
     [wishlist]
   );
 
@@ -211,6 +294,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<StoreContextValue>(
     () => ({
+      products,
+      categories,
+      brands,
+      catalogLoading,
+      siteSettings,
+      sliders,
+      banners,
+      contactInfo,
+      articles,
       cart,
       wishlist,
       cartCount,
@@ -229,6 +321,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       isWishlisted,
     }),
     [
+      products,
+      categories,
+      brands,
+      catalogLoading,
+      siteSettings,
+      sliders,
+      banners,
+      contactInfo,
+      articles,
       cart,
       wishlist,
       cartCount,

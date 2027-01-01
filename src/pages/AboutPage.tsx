@@ -8,9 +8,14 @@ import GlassCard from "@/components/ui/GlassCard";
 import LogoMark from "@/components/ui/LogoMark";
 import MagneticButton from "@/components/ui/MagneticButton";
 import Blobs from "@/components/ui/Blobs";
+import { useStore } from "@/context/StoreContext";
 
 export default function AboutPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const { siteSettings } = useStore();
+  let aboutContent: any = {};
+  try { aboutContent = JSON.parse(siteSettings["SiteContent:AboutPage"] || "{}"); } catch { /* keep translation defaults */ }
+  const about = { ...t.about, ...(aboutContent?.[lang] ?? {}) };
   const icons = [Radio, ShieldCheck, Wrench];
 
   return (
@@ -22,15 +27,15 @@ export default function AboutPage() {
           <div className="lg:col-span-7">
             <span className="glass font-mono inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold text-[var(--accent)]">
               <MapPin className="size-3.5" />
-              {t.about.coords}
+              {about.coords}
             </span>
 
             <h1 className="display mt-5 text-[clamp(2.2rem,5vw,4.1rem)] font-black text-[var(--fg)]">
-              <SplitWords text={t.about.title} />
+              <SplitWords text={about.title} />
             </h1>
 
             <p className="mt-5 max-w-2xl text-sm leading-8 text-[var(--muted)] sm:text-base">
-              {t.about.sub}
+              {about.sub}
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -62,11 +67,11 @@ export default function AboutPage() {
       {/* Three Pillars */}
       <section className="mx-auto mt-16 max-w-7xl px-6">
         <h2 className="text-2xl font-black text-[var(--fg)]">
-          {t.about.pillarsTitle}
+          {about.pillarsTitle}
         </h2>
 
         <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {t.about.pillars.map((p, idx) => {
+          {(about.pillars ?? t.about.pillars).map((p: { title: string; text: string }, idx: number) => {
             const Icon = icons[idx];
             return (
               <Reveal key={p.title} delay={idx * 0.1}>

@@ -3,13 +3,15 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { useLang } from "@/i18n/LanguageContext";
+import { useHomeContent } from "@/hooks/useHomeContent";
 import { useIsMobile, usePrefersReducedMotion } from "@/hooks/useMedia";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
 import Reveal from "@/components/ui/Reveal";
 
 export default function ProcessTimeline() {
-  const { t, dir, lang } = useLang();
+  const { dir, lang } = useLang();
+  const home = useHomeContent();
   const mobile = useIsMobile();
   const reduced = usePrefersReducedMotion();
   const pinned = !mobile && !reduced;
@@ -26,7 +28,7 @@ export default function ProcessTimeline() {
     const fill = fillRef.current;
     if (!section || !track || !fill) return;
 
-    const n = t.home.processSteps.length;
+    const n = home.processSteps.length;
     const sign = dir === "rtl" ? 1 : -1;
     let last = 0;
 
@@ -64,7 +66,7 @@ export default function ProcessTimeline() {
       if (fill) fill.style.transform = "scaleX(0)";
       setActive(0);
     };
-  }, [pinned, dir, lang, t.home.processSteps.length]);
+  }, [pinned, dir, lang, home.processSteps.length]);
 
   const origin = dir === "rtl" ? "right center" : "left center";
 
@@ -75,9 +77,9 @@ export default function ProcessTimeline() {
     >
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
-          eyebrow={t.home.processEyebrow}
-          title={t.home.processTitle}
-          sub={t.home.processSub}
+          eyebrow={home.processEyebrow}
+          title={home.processTitle}
+          sub={home.processSub}
         />
 
         {pinned && (
@@ -89,7 +91,7 @@ export default function ProcessTimeline() {
               className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)]"
             />
             <div className="relative flex justify-between">
-              {t.home.processSteps.map((s, i) => (
+              {home.processSteps.map((s, i) => (
                 <span
                   key={s.num}
                   className={`grid size-8 place-items-center rounded-full font-mono text-xs font-extrabold transition-all duration-300 ${
@@ -112,7 +114,7 @@ export default function ProcessTimeline() {
             ref={trackRef}
             className="mx-auto flex w-max max-w-none gap-6 ps-[max(0px,calc((100vw-80rem)/2))]"
           >
-            {t.home.processSteps.map((s, i) => (
+            {home.processSteps.map((s, i) => (
               <GlassCard
                 key={s.num}
                 tilt={4}
@@ -140,12 +142,12 @@ export default function ProcessTimeline() {
             ))}
           </div>
           <p className="mx-auto mt-6 max-w-7xl text-xs font-medium text-[var(--muted)]">
-            {t.home.processHint}
+            {home.processHint}
           </p>
         </div>
       ) : (
         <div className="mx-auto mt-10 grid max-w-7xl gap-5 px-6 sm:grid-cols-2">
-          {t.home.processSteps.map((s, i) => (
+          {home.processSteps.map((s, i) => (
             <Reveal key={s.num} delay={i * 0.08}>
               <GlassCard className="p-6" tilt={0}>
                 <div className="flex items-center justify-between">

@@ -34,7 +34,12 @@ const LANG_OPTIONS: { id: Lang; label: string }[] = [
 export default function Navbar() {
   const { t, lang, setLang, pick, fmt } = useLang();
   const { theme, toggleTheme } = useTheme();
-  const { cartCount, wishlist, setCartOpen, setSearchOpen } = useStore();
+  const { cartCount, wishlist, setCartOpen, setSearchOpen, siteSettings } = useStore();
+  let headerContent: any = {};
+  try { headerContent = JSON.parse(siteSettings["SiteContent:HeaderFooter"] || "{}"); } catch { /* keep translation defaults */ }
+  const brandName = headerContent?.[lang]?.brandName || t.brand.name;
+  const brandTagline = headerContent?.[lang]?.brandTagline || t.brand.tagline;
+  const navContent = headerContent?.[lang] || {};
   const { user, isAuthenticated } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -43,12 +48,12 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const links = [
-    { href: "/", label: t.nav.home },
-    { href: "/shop", label: t.nav.shop },
-    { href: "/brand/motorola", label: t.nav.brands, matchPrefix: "/brand" },
-    { href: "/blog", label: t.nav.blog, matchPrefix: "/blog" },
-    { href: "/about", label: t.nav.about },
-    { href: "/contact", label: t.nav.contact },
+    { href: "/", label: navContent.navHome || t.nav.home },
+    { href: "/shop", label: navContent.navShop || t.nav.shop },
+    { href: "/brand/motorola", label: navContent.navBrands || t.nav.brands, matchPrefix: "/brand" },
+    { href: "/blog", label: navContent.navBlog || t.nav.blog, matchPrefix: "/blog" },
+    { href: "/about", label: navContent.navAbout || t.nav.about },
+    { href: "/contact", label: navContent.navContact || t.nav.contact },
   ];
 
   useEffect(() => {
@@ -119,7 +124,7 @@ export default function Navbar() {
         <Link
           href="/"
           className="group flex items-center gap-2.5 shrink-0"
-          aria-label={t.brand.full}
+          aria-label={navContent.brandFull || t.brand.full}
         >
           <LogoMark
             size={scrolled ? 32 : 38}
@@ -127,14 +132,14 @@ export default function Navbar() {
           />
           <span className="flex flex-col leading-tight">
             <span className="text-base font-black tracking-tight text-[var(--fg)] sm:text-lg">
-              {t.brand.name}
+              {brandName}
             </span>
             <span
               className={`font-latin text-[9px] font-bold uppercase tracking-[0.24em] text-[var(--accent)] transition-all ${
                 scrolled ? "hidden" : "hidden sm:block"
               }`}
             >
-              {t.brand.latin} · RF ATELIER
+              {brandTagline || t.brand.latin} · RF ATELIER
             </span>
           </span>
         </Link>
@@ -180,7 +185,7 @@ export default function Navbar() {
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
               )}
-              <span className="relative z-10">{t.nav.categories}</span>
+              <span className="relative z-10">{navContent.navCategories || t.nav.categories}</span>
               <ChevronDown
                 className={`relative z-10 size-3.5 transition-transform duration-300 ${
                   megaOpen ? "rotate-180 text-[var(--accent)]" : ""
@@ -431,7 +436,7 @@ export default function Navbar() {
               {/* Mobile Quick Categories */}
               <div className="mt-6">
                 <div className="mb-2.5 text-xs font-bold text-[var(--muted)]">
-                  {t.nav.categories}
+                  {navContent.navCategories || t.nav.categories}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {CATEGORIES.map((c) => (

@@ -4,6 +4,7 @@ import Link from "@/lib/router";
 import { ArrowUpRight, Clock } from "lucide-react";
 import type { BlogPostRow } from "@/types/store";
 import { useLang } from "@/i18n/LanguageContext";
+import { useHomeContent } from "@/hooks/useHomeContent";
 import SectionHeading from "@/components/ui/SectionHeading";
 import MagneticButton from "@/components/ui/MagneticButton";
 import Reveal from "@/components/ui/Reveal";
@@ -11,6 +12,7 @@ import GlassCard from "@/components/ui/GlassCard";
 
 export default function JournalPreview({ posts }: { posts: BlogPostRow[] }) {
   const { t, pick, fmt } = useLang();
+  const home = useHomeContent();
   const shown = posts.slice(0, 3);
 
   return (
@@ -18,12 +20,12 @@ export default function JournalPreview({ posts }: { posts: BlogPostRow[] }) {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow={t.home.journalEyebrow}
-            title={t.home.journalTitle}
+            eyebrow={home.journalEyebrow}
+            title={home.journalTitle}
           />
           <Reveal delay={0.1}>
             <MagneticButton href="/blog" variant="ghost">
-              {t.home.journalAll}
+              {home.journalAll}
             </MagneticButton>
           </Reveal>
         </div>

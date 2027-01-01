@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Flame, Radio, ShieldCheck, Star } from "lucide-react";
 import type { ProductRow } from "@/types/store";
 import { useLang } from "@/i18n/LanguageContext";
+import { useHomeContent } from "@/hooks/useHomeContent";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ProductCard from "@/components/ui/ProductCard";
 
@@ -14,7 +15,8 @@ export default function DiscoveryCollections({
 }: {
   products: ProductRow[];
 }) {
-  const { t, dir } = useLang();
+  const { dir } = useLang();
+  const home = useHomeContent();
   const [activeTab, setActiveTab] = useState<TabId>("popular");
   const railRef = useRef<HTMLDivElement>(null);
 
@@ -47,10 +49,10 @@ export default function DiscoveryCollections({
   };
 
   const tabs: { id: TabId; label: string; icon: typeof Star }[] = [
-    { id: "popular", label: t.home.discoveryTabs.popular, icon: Star },
-    { id: "discounted", label: t.home.discoveryTabs.discounted, icon: Flame },
-    { id: "dmr", label: t.home.discoveryTabs.dmr, icon: Radio },
-    { id: "licenseFree", label: t.home.discoveryTabs.licenseFree, icon: ShieldCheck },
+    { id: "popular", label: home.discoveryTabs.popular, icon: Star },
+    { id: "discounted", label: home.discoveryTabs.discounted, icon: Flame },
+    { id: "dmr", label: home.discoveryTabs.dmr, icon: Radio },
+    { id: "licenseFree", label: home.discoveryTabs.licenseFree, icon: ShieldCheck },
   ];
 
   return (
@@ -58,8 +60,8 @@ export default function DiscoveryCollections({
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow={t.home.discoveryEyebrow}
-            title={t.home.discoveryTitle}
+            eyebrow={home.discoveryEyebrow}
+            title={home.discoveryTitle}
           />
 
           <div className="flex flex-wrap items-center gap-2">

@@ -59,6 +59,7 @@ export default function AccountPage() {
 
   // Login mode & forms
   const [loginMethod, setLoginMethod] = useState<"otp" | "password">("otp");
+  const [isRegistering, setIsRegistering] = useState(false);
   const [deviceName, setDeviceName] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
@@ -146,11 +147,16 @@ export default function AccountPage() {
     setFormError("");
     setSubmitting(true);
     try {
-      const res = await authService.requestOtp({
+      const otpRequest = {
         mobileNumber: mobileNumber.trim(),
         captchaId: captcha?.captchaId ?? null,
         captchaCode: captchaCode.trim() || null,
-      });
+      };
+      const res = isRegistering
+        ? await authService.registerCustomer(otpRequest)
+        : await authService.requestOtp(otpRequest);
+      // Once registration creates the account, subsequent resend requests use the normal login OTP endpoint.
+      setIsRegistering(false);
       setOtpDevCode(res.devCode ?? null);
       setResendTimer(res.resendAfterSeconds || 60);
       setOtpStep("verify");
@@ -403,6 +409,21 @@ export default function AccountPage() {
             {/* Mobile OTP Flow */}
             {loginMethod === "otp" && (
               <div className="mt-5">
+                {otpStep === "request" && (
+                  <div className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-2">
+                    <button type="button" onClick={() => { setIsRegistering(false); setFormError(""); }} className={`rounded-xl px-4 py-2 text-xs font-extrabold transition ${!isRegistering ? "bg-[var(--accent)] text-[var(--accent-fg)]" : "text-[var(--muted)]"}`}>
+                      {lang === "fa" ? "ورود به حساب" : lang === "ar" ? "تسجيل الدخول" : "Sign in"}
+                    </button>
+                    <button type="button" onClick={() => { setIsRegistering(true); setFormError(""); }} className={`rounded-xl px-4 py-2 text-xs font-extrabold transition ${isRegistering ? "bg-[var(--accent)] text-[var(--accent-fg)]" : "text-[var(--muted)]"}`}>
+                      {lang === "fa" ? "ثبت‌نام با شماره موبایل" : lang === "ar" ? "إنشاء حساب برقم الهاتف" : "Create account with mobile"}
+                    </button>
+                  </div>
+                )}
+                {otpStep === "request" && isRegistering && (
+                  <p className="mb-4 text-xs leading-6 text-[var(--muted)]">
+                    {lang === "fa" ? "حساب با شماره موبایل ساخته می‌شود؛ نام، نشانی و اطلاعات تکمیلی را هنگام ثبت سفارش وارد می‌کنید." : lang === "ar" ? "يتم إنشاء الحساب برقم الهاتف؛ وتُكمل الاسم والعنوان والبيانات الأخرى عند تقديم الطلب." : "Your account is created with your mobile number. Add your name, address and remaining details during checkout."}
+                  </p>
+                )}
                 {otpStep === "request" ? (
                   <form onSubmit={handleRequestOtp} className="space-y-4">
                     <div>
@@ -420,7 +441,9 @@ export default function AccountPage() {
                     </div>
                     {CaptchaBox}
                     <MagneticButton type="submit" disabled={submitting} size="md">
-                      {t.account.requestOtpBtn}
+                      {isRegistering
+                        ? (lang === "fa" ? "ایجاد حساب و دریافت کد" : lang === "ar" ? "إنشاء الحساب وإرسال الرمز" : "Create account & send code")
+                        : t.account.requestOtpBtn}
                     </MagneticButton>
                   </form>
                 ) : (

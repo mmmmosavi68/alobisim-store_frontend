@@ -1,6 +1,6 @@
 import type { ApiResult, AuthResponseDto } from "@/types/api";
 
-const RAW_BASE = (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/\/+$/, "");
+const RAW_BASE = (import.meta.env.VITE_API_BASE_URL || "http://localhost:5159").trim().replace(/\/+$/, "");
 
 export const API_BASE_URL = RAW_BASE;
 export const IS_BACKEND_CONFIGURED = Boolean(RAW_BASE);

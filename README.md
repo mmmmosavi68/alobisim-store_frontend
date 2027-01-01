@@ -25,13 +25,13 @@ npx tsc --noEmit
 ## Environment Configuration (`.env.example`)
 
 ```env
-VITE_API_BASE_URL=
-VITE_ENABLE_CATALOG_API=false
+VITE_API_BASE_URL=http://localhost:5159
+VITE_ENABLE_CATALOG_API=true
 VITE_ENABLE_ORDERS_API=false
 ```
 
 - `VITE_API_BASE_URL`: Base URL of the running `AloBisim.Api` instance (e.g. `https://localhost:7001`), without a trailing slash.
-- `VITE_ENABLE_CATALOG_API`: Set to `true` when `AloBisim.Api` exposes `/api/v1/Products`.
+- `VITE_ENABLE_CATALOG_API`: Legacy flag retained for compatibility; the storefront now attempts the public `/api/v1/Products` endpoint automatically and falls back to the bundled catalog only when the API is unavailable.
 - `VITE_ENABLE_ORDERS_API`: Set to `true` when `AloBisim.Api` exposes `/api/v1/Orders` and `/api/v1/Inquiries`.
 
 ## Backend Integration Status (`AloBisim.Api` v1)
@@ -47,10 +47,10 @@ Based on direct inspection of `AloBisim.Api`:
 - `GET /api/v1/Auth/me` — Authenticated user profile & roles
 - `GET /api/v1/Auth/sessions`, `DELETE /api/v1/Auth/sessions/{id}`, `POST /api/v1/Auth/logout`, `POST /api/v1/Auth/logout-all` — Active device/session management
 
-### Pending Backend Controllers (Not Yet Implemented in `AloBisim.Api`)
-The current `AloBisim.Api` repository contains Auth, Users (admin), Roles, Groups, Menus, Codes, and AuditLogs controllers, and does **not** yet expose:
-- Public Catalog endpoints (`/api/v1/Products`, Categories, Brands, Reviews, Blog) — the storefront uses local presentation assets (`src/data/store-data.json`, `src/data/catalog.ts`, `src/data/heroSlides.ts`) as a graceful non-transactional fallback until `VITE_ENABLE_CATALOG_API=true`.
-- Customer Checkout / Orders / Payment Gateway / Inquiry endpoints (`/api/v1/Orders`, `/api/v1/Payments`, `/api/v1/Inquiries`) — the storefront **never** simulates payments or fabricates order confirmations; it surfaces the exact backend requirement until those endpoints are added and `VITE_ENABLE_ORDERS_API=true` is enabled.
+### Backend Integration Status (`AloBisim.Api` v1)
+- Public catalog: `GET /api/v1/Products`, `GET /api/v1/Categories`, `GET /api/v1/Brands`, and `GET /api/v1/Storefront/home` are used by the storefront. Product records, inventory and canonical Rial prices are read from the database; the `StoreCatalog.json` seed provides the initial catalog and fa/en/ar text. Bundled assets are retained only as an offline fallback.
+- Admin catalog operations are exposed by `/api/v1/admin/products`, `/categories`, `/brands`, `/orders`, `/inventory`, and `/store-settings` and are consumed by the administration frontend.
+- Checkout/payment remains a separate workflow: the backend requires customer address, shipping method and payment flow. The current storefront's legacy quick-checkout payload is not compatible with that contract, so `VITE_ENABLE_ORDERS_API` remains `false` and no fake order/payment success is shown.
 
 ## Localization & Themes
 

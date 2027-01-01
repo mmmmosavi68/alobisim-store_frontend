@@ -9,9 +9,14 @@ import SplitWords from "@/components/ui/SplitWords";
 import GlassCard from "@/components/ui/GlassCard";
 import MagneticButton from "@/components/ui/MagneticButton";
 import Blobs from "@/components/ui/Blobs";
+import { useStore } from "@/context/StoreContext";
 
 export default function ContactPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const { contactInfo, siteSettings } = useStore();
+  let pageContent: any = {};
+  try { pageContent = JSON.parse(siteSettings["SiteContent:ContactPage"] || "{}"); } catch { /* keep translation defaults */ }
+  const contact = { ...t.contact, ...(pageContent?.[lang] ?? {}) };
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -41,9 +46,9 @@ export default function ContactPage() {
       setMessage("");
     } catch (err) {
       if (err instanceof ApiError && err.errorCode === "INQUIRY_API_UNAVAILABLE") {
-        setError(t.contact.apiUnavailableNote);
+        setError(contact.apiUnavailableNote);
       } else {
-        setError(err instanceof Error ? err.message : t.contact.apiUnavailableNote);
+        setError(err instanceof Error ? err.message : contact.apiUnavailableNote);
       }
     } finally {
       setSending(false);
@@ -57,13 +62,13 @@ export default function ContactPage() {
         <div className="relative mx-auto max-w-7xl">
           <span className="glass font-mono inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold text-[var(--accent)]">
             <Radio className="size-3.5" />
-            {t.contact.eyebrow}
+            {contact.eyebrow}
           </span>
           <h1 className="display mt-4 max-w-4xl text-[clamp(2.1rem,4.8vw,3.8rem)] font-black text-[var(--fg)]">
-            <SplitWords text={t.contact.title} />
+            <SplitWords text={contact.title} />
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-8 text-[var(--muted)] sm:text-base">
-            {t.contact.sub}
+            {contact.sub}
           </p>
         </div>
       </section>
@@ -74,22 +79,22 @@ export default function ContactPage() {
             {!IS_ORDERS_API_ENABLED && (
               <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-4 py-3 text-xs leading-6 text-[var(--muted)]">
                 <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[var(--accent)]" />
-                <span>{t.contact.apiUnavailableNote}</span>
+                <span>{contact.apiUnavailableNote}</span>
               </div>
             )}
 
             <h2 className="text-xl font-black text-[var(--fg)]">
-              {t.contact.formTitle}
+              {contact.formTitle}
             </h2>
 
             {sent ? (
               <div className="mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6">
                 <div className="flex items-center gap-3 text-[var(--accent-2)]">
                   <CheckCircle2 className="size-6" />
-                  <h3 className="text-base font-extrabold">{t.contact.sentTitle}</h3>
+                  <h3 className="text-base font-extrabold">{contact.sentTitle}</h3>
                 </div>
                 <p className="mt-2 text-xs leading-6 text-[var(--muted)]">
-                  {t.contact.sentSub}
+                  {contact.sentSub}
                 </p>
               </div>
             ) : (
@@ -99,14 +104,14 @@ export default function ContactPage() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder={t.contact.name}
+                    placeholder={contact.name}
                     className="w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-2)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
                   />
                   <input
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder={t.contact.phone}
+                    placeholder={contact.phone}
                     className="w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-2)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
                   />
                 </div>
@@ -115,13 +120,13 @@ export default function ContactPage() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder={t.contact.email}
+                    placeholder={contact.email}
                     className="w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-2)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
                   />
                   <input
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    placeholder={t.contact.subject}
+                    placeholder={contact.subject}
                     className="w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-2)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
                   />
                 </div>
@@ -130,12 +135,12 @@ export default function ContactPage() {
                   rows={5}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder={t.contact.message}
+                  placeholder={contact.message}
                   className="w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-2)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
                 />
                 {error && <p className="text-xs font-bold text-rose-400">{error}</p>}
                 <MagneticButton type="submit" disabled={sending} size="lg">
-                  {sending ? t.contact.sending : t.contact.send}
+                  {sending ? contact.sending : contact.send}
                 </MagneticButton>
               </form>
             )}
@@ -145,28 +150,28 @@ export default function ContactPage() {
         <div className="space-y-5 lg:col-span-5">
           <GlassCard tilt={3} className="p-6 sm:p-8">
             <h2 className="text-lg font-black text-[var(--fg)]">
-              {t.contact.directChannels}
+              {contact.directChannels}
             </h2>
             <div className="mt-6 space-y-5 text-sm">
               <div className="flex items-start gap-3">
                 <MapPin className="mt-1 size-5 shrink-0 text-[var(--accent)]" />
-                <span className="text-[var(--muted)]">{t.brand.address}</span>
+                <span className="text-[var(--muted)]">{contactInfo?.address || t.brand.address}</span>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="size-5 shrink-0 text-[var(--accent-2)]" />
                 <span dir="ltr" className="font-mono font-bold text-[var(--fg)]">
-                  {t.brand.phone} · {t.brand.mobile}
+                  {contactInfo?.phone || t.brand.phone} · {contactInfo?.supportPhone || contactInfo?.whatsAppNumber || t.brand.mobile}
                 </span>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="size-5 shrink-0 text-[var(--accent)]" />
                 <span dir="ltr" className="font-mono font-bold text-[var(--fg)]">
-                  {t.brand.email}
+                  {contactInfo?.email || t.brand.email}
                 </span>
               </div>
               <div className="flex items-center gap-3">
                 <Clock className="size-5 shrink-0 text-[var(--accent-2)]" />
-                <span className="text-[var(--muted)]">{t.brand.hours}</span>
+                <span className="text-[var(--muted)]">{contactInfo?.workingHours || t.brand.hours}</span>
               </div>
             </div>
           </GlassCard>

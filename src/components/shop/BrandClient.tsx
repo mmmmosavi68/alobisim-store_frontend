@@ -12,9 +12,11 @@ import ProductCard from "@/components/ui/ProductCard";
 export default function BrandClient({
   brand,
   products,
+  brands = BRANDS,
 }: {
   brand: BrandMeta;
   products: ProductRow[];
+  brands?: BrandMeta[];
 }) {
   const { pick } = useLang();
 
@@ -50,7 +52,7 @@ export default function BrandClient({
 
           {/* Brand Switcher */}
           <div className="mt-9 flex flex-wrap gap-2">
-            {BRANDS.map((b) => (
+            {brands.map((b) => (
               <Link
                 key={b.slug}
                 href={`/brand/${b.slug}`}

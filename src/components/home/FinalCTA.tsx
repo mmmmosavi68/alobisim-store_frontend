@@ -1,12 +1,12 @@
 "use client";
 
-import { useLang } from "@/i18n/LanguageContext";
+import { useHomeContent } from "@/hooks/useHomeContent";
 import SplitWords from "@/components/ui/SplitWords";
 import MagneticButton from "@/components/ui/MagneticButton";
 import Reveal from "@/components/ui/Reveal";
 
 export default function FinalCTA() {
-  const { t } = useLang();
+  const home = useHomeContent();
 
   return (
     <section className="relative overflow-hidden px-6 py-20 md:py-28">
@@ -29,21 +29,21 @@ export default function FinalCTA() {
 
           <div className="relative z-10 mx-auto max-w-3xl">
             <h2 className="display text-[clamp(2rem,5vw,4rem)] font-black text-[var(--fg)]">
-              <SplitWords text={t.home.ctaTitle} whenInView />
+              <SplitWords text={home.ctaTitle} whenInView />
             </h2>
             <Reveal delay={0.18}>
               <p className="mx-auto mt-5 max-w-xl text-sm leading-8 text-[var(--muted)] sm:text-base">
-                {t.home.ctaSub}
+                {home.ctaSub}
               </p>
             </Reveal>
 
             <Reveal delay={0.3}>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                 <MagneticButton href="/contact" size="lg">
-                  {t.home.ctaBtn1}
+                  {home.ctaBtn1}
                 </MagneticButton>
                 <MagneticButton href="/shop" size="lg" variant="ghost" arrow={false}>
-                  {t.home.ctaBtn2}
+                  {home.ctaBtn2}
                 </MagneticButton>
               </div>
             </Reveal>

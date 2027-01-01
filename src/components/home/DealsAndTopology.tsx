@@ -5,6 +5,7 @@ import { useInView } from "framer-motion";
 import { Flame, Waves } from "lucide-react";
 import type { ProductRow } from "@/types/store";
 import { useLang } from "@/i18n/LanguageContext";
+import { useHomeContent } from "@/hooks/useHomeContent";
 import { usePrefersReducedMotion } from "@/hooks/useMedia";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ProductCard from "@/components/ui/ProductCard";
@@ -40,7 +41,7 @@ const LINKS: [NodeKey, NodeKey][] = [
 ];
 
 function SignalTopology() {
-  const { t } = useLang();
+  const home = useHomeContent();
   const reduced = usePrefersReducedMotion();
   const ref = useRef<SVGSVGElement>(null);
   const inView = useInView(ref, { amount: 0.2 });
@@ -58,7 +59,7 @@ function SignalTopology() {
       viewBox="0 0 520 380"
       className="h-full w-full"
       role="img"
-      aria-label={t.home.topologyTitle}
+      aria-label={home.topologyTitle}
     >
       <defs>
         <pattern id="rf-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -147,7 +148,7 @@ function SignalTopology() {
               fill="currentColor"
               className="text-[var(--muted)]"
             >
-              {t.home.topologyNodes[key]}
+              {home.topologyNodes[key]}
             </text>
           </g>
         );
@@ -162,6 +163,7 @@ export default function DealsAndTopology({
   products: ProductRow[];
 }) {
   const { t, pick, fmt, fmtPrice } = useLang();
+  const home = useHomeContent();
   const [secondsLeft, setSecondsLeft] = useState(5 * 3600 + 18 * 60 + 42);
 
   useEffect(() => {
@@ -189,9 +191,9 @@ export default function DealsAndTopology({
         <div>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
-              eyebrow={t.home.dealsEyebrow}
-              title={t.home.dealsTitle}
-              sub={t.home.dealsSub}
+              eyebrow={home.dealsEyebrow}
+              title={home.dealsTitle}
+              sub={home.dealsSub}
             />
 
             <Reveal delay={0.1}>
@@ -199,7 +201,7 @@ export default function DealsAndTopology({
                 <Flame className="size-5 text-[var(--accent)]" />
                 <div>
                   <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
-                    {t.home.dealsEndsIn}
+                    {home.dealsEndsIn}
                   </div>
                   <div
                     dir="ltr"
@@ -314,9 +316,9 @@ export default function DealsAndTopology({
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading
-              eyebrow={t.home.topologyEyebrow}
-              title={t.home.topologyTitle}
-              sub={t.home.topologySub}
+              eyebrow={home.topologyEyebrow}
+              title={home.topologyTitle}
+              sub={home.topologySub}
             />
           </div>
           <Reveal className="lg:col-span-7" delay={0.12}>

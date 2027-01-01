@@ -2,6 +2,7 @@
 
 import type { ProductRow } from "@/types/store";
 import { useLang } from "@/i18n/LanguageContext";
+import { useHomeContent } from "@/hooks/useHomeContent";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ProductCard from "@/components/ui/ProductCard";
 import Reveal from "@/components/ui/Reveal";
@@ -12,7 +13,8 @@ export default function BestSellersRanked({
 }: {
   products: ProductRow[];
 }) {
-  const { t, fmt } = useLang();
+  const { fmt } = useLang();
+  const home = useHomeContent();
   const top4 = products.filter((p) => p.isBestSeller).slice(0, 4);
   const list = top4.length === 4 ? top4 : products.slice(0, 4);
 
@@ -21,9 +23,9 @@ export default function BestSellersRanked({
       <Blobs variant="b" className="opacity-55" />
       <div className="relative mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow={t.home.bestEyebrow}
-          title={t.home.bestTitle}
-          sub={t.home.bestSub}
+          eyebrow={home.bestEyebrow}
+          title={home.bestTitle}
+          sub={home.bestSub}
           center
         />
 

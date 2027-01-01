@@ -20,6 +20,12 @@ export const authService = {
 
   getCaptcha: () => apiRequest<CaptchaImageDto>("/api/v1/Auth/captcha"),
 
+  registerCustomer: (dto: RequestOtpDto) =>
+    apiRequest<RequestOtpResponseDto>("/api/v1/Auth/register", {
+      method: "POST",
+      body: JSON.stringify(dto),
+    }),
+
   requestOtp: (dto: RequestOtpDto) =>
     apiRequest<RequestOtpResponseDto>("/api/v1/Auth/otp/request", {
       method: "POST",

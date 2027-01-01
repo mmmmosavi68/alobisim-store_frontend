@@ -6,6 +6,7 @@ import { usePrefersReducedMotion } from "@/hooks/useMedia";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import type { ProductRow } from "@/types/store";
 import { useLang } from "@/i18n/LanguageContext";
+import { useHomeContent } from "@/hooks/useHomeContent";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ProductCard from "@/components/ui/ProductCard";
 
@@ -14,7 +15,8 @@ export default function NewArrivalsRail({
 }: {
   products: ProductRow[];
 }) {
-  const { t, dir } = useLang();
+  const { dir } = useLang();
+  const home = useHomeContent();
   const railRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -105,9 +107,9 @@ export default function NewArrivalsRail({
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow={t.home.newEyebrow}
-            title={t.home.newTitle}
-            sub={t.home.newSub}
+            eyebrow={home.newEyebrow}
+            title={home.newTitle}
+            sub={home.newSub}
           />
 
           <div className="flex items-center gap-2.5">

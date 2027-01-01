@@ -14,6 +14,7 @@ import {
 import Link from "@/lib/router";
 import type { ProductRow } from "@/types/store";
 import { useLang } from "@/i18n/LanguageContext";
+import { useHomeContent } from "@/hooks/useHomeContent";
 import { useStore } from "@/context/StoreContext";
 import SectionHeading from "@/components/ui/SectionHeading";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -27,6 +28,7 @@ export default function FeaturedShowcase({
   products: ProductRow[];
 }) {
   const { t, pick, fmt, fmtPrice } = useLang();
+  const home = useHomeContent();
   const {
     addToCart,
     setCartOpen,
@@ -62,13 +64,13 @@ export default function FeaturedShowcase({
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow={t.home.featuredEyebrow}
-            title={t.home.featuredTitle}
-            sub={t.home.featuredSub}
+            eyebrow={home.featuredEyebrow}
+            title={home.featuredTitle}
+            sub={home.featuredSub}
           />
           <Reveal delay={0.15}>
             <MagneticButton href="/shop" variant="ghost">
-              {t.home.featuredAll}
+              {home.featuredAll}
             </MagneticButton>
           </Reveal>
         </div>
